@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/*
+  SUNLIT LOG design tokens — CLAUDE.md §2.2.
+  --iris is the ONLY saturated UI color. --mint/--peach are background washes only.
+*/
+@theme {
+  --color-paper: #f8f8f8;
+  --color-cloud: #ffffff;
+  --color-ink: #16161a;
+  --color-stone: #6e6e78;
+  --color-iris: #7c6cf0;
+  --color-mint: #bff0e0;
+  --color-peach: #ffe1cf;
+
+  --font-display: "Clash Display", "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-card: 24px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 8px 30px rgba(22, 22, 26, 0.07);
+  --shadow-lift: 0 14px 40px rgba(22, 22, 26, 0.11);
+}
+
+/* Spec-named aliases so tokens read exactly as in the brief */
+:root {
+  --paper: var(--color-paper);
+  --cloud: var(--color-cloud);
+  --ink: var(--color-ink);
+  --stone: var(--color-stone);
+  --iris: var(--color-iris);
+  --mint: var(--color-mint);
+  --peach: var(--color-peach);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-iris);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-iris) 24%, transparent);
+}
+
+/* The one playful element: sticker wiggles on hover only */
+@keyframes sticker-wiggle {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  25% {
+    transform: rotate(-2deg);
+  }
+  55% {
+    transform: rotate(-12deg);
+  }
+  80% {
+    transform: rotate(-6deg);
+  }
+}
+
+.sticker:hover svg,
+.sticker:focus-visible svg {
+  animation: sticker-wiggle 0.6s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

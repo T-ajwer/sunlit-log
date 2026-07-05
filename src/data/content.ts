@@ -79,11 +79,14 @@ export interface StoryBeat {
   chip?: string;
   /** Nastaliq typographic art rendered beside the Latin title (beat 01 only) */
   nastaliq?: string;
-  wash: "mint" | "peach" | "duo";
+  /** small Latin gloss under the Nastaliq render */
+  nastaliqGloss?: string;
+  image: { src: string; alt: string; caption: string };
 }
 
 export const storySection = {
   heading: "Taj reads between the fields",
+  accentWord: "fields",
   intro: "Three habits, one thread: look closely, listen closely, then check the math.",
 };
 
@@ -95,21 +98,34 @@ export const storyBeats: StoryBeat[] = [
       "KISSAN is an offline-first XR framework with spatial memory, built for smallholder farmers. Point it at the field and computer vision answers in traffic-light colors — clear enough to act on, with or without signal.",
     chip: "Under review — IEEE ISMAR 2026, notification Jul 17",
     nastaliq: "کسان",
-    wash: "mint",
+    nastaliqGloss: "KISSAN — “farmer”",
+    image: {
+      src: "/assets/kissan-fig2.png",
+      alt: "Figure from the KISSAN paper: computer-vision traffic-light crop signaling",
+      caption: "fig. 2 — traffic-light signaling, straight from the paper",
+    },
   },
   {
     number: "02",
     title: "Hear the language",
     body:
       "Roman Urdu is how millions type, so I started with 150 sentences labeled by hand and taught XLM-RoBERTa to reach 82%. Now I'm fine-tuning on a 134K corpus. The model still fumbles negation — “nhi” — and that failure is diagnosed and written down, not swept away.",
-    wash: "peach",
+    image: {
+      src: "/assets/sentiment-space.png",
+      alt: "The live Space reading the neutral sentence “aj khet mein jana hai” as Negative at 35.8% confidence",
+      caption: "documented failure mode — a neutral sentence read negative, 35.8% confidence",
+    },
   },
   {
     number: "03",
     title: "Trust the numbers",
     body:
       "The Agriculture Advisor recommends crops at 99.32% accuracy, and SHAP shows the why behind every call. Feed it real Faisalabad climate data and coffee viability moves from 10% to 39% — numbers you can interrogate.",
-    wash: "duo",
+    image: {
+      src: "/assets/agri-shap.png",
+      alt: "SHAP bar chart answering: why did the model recommend coffee?",
+      caption: "shap — why the model said coffee",
+    },
   },
 ];
 

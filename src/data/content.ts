@@ -12,6 +12,8 @@ export interface Project {
   status: ProjectStatus;
   statusDetail?: string;
   link?: string;
+  /** thumbnail from the §5.1 asset manifest, where available */
+  thumb?: string;
 }
 
 export const projects: Project[] = [
@@ -54,6 +56,15 @@ export const projects: Project[] = [
     status: "Complete",
   },
   {
+    title: "Truck Art Classifier",
+    summary:
+      "Teaching a network to see the art I grew up around — an experimental study in class imbalance. Calligraphy scored 100% on 2 samples; that's statistically meaningless, and I said so.",
+    metric: "94% train / 61% val — the 33% gap",
+    status: "Complete",
+    link: "https://github.com/T-ajwer/Truck_art_classifier-",
+    thumb: "/assets/truckart-confusion.png",
+  },
+  {
     title: "Spam Detector",
     summary: "Naive Bayes and TF-IDF. The classics still show up for work.",
     metric: "98.83% accuracy",
@@ -66,6 +77,8 @@ export interface StoryBeat {
   title: string;
   body: string;
   chip?: string;
+  /** Nastaliq typographic art rendered beside the Latin title (beat 01 only) */
+  nastaliq?: string;
   wash: "mint" | "peach" | "duo";
 }
 
@@ -81,6 +94,7 @@ export const storyBeats: StoryBeat[] = [
     body:
       "KISSAN is an offline-first XR framework with spatial memory, built for smallholder farmers. Point it at the field and computer vision answers in traffic-light colors — clear enough to act on, with or without signal.",
     chip: "Under review — IEEE ISMAR 2026, notification Jul 17",
+    nastaliq: "کسان",
     wash: "mint",
   },
   {
@@ -104,7 +118,7 @@ export const hero = {
   // The single iris-colored word in the heading (§2.2: one accent word per heading)
   accentWord: "dread",
   subline:
-    "I'm Taj — I build measured, honest AI systems for agriculture and low-resource languages, and I show my work in public. Every day.",
+    "I'm Taj — I build measured, honest AI systems that learn whatever field they're dropped into. Crops this season, something new the next. Shown in public, every day.",
   inputPrompt: "Ask me about the work…",
   scrollCta: { label: "See the work", href: "#work" },
   photo: { src: "/taj.jpeg", alt: "Tajwer Fatima" },
@@ -218,6 +232,8 @@ export interface NowRow {
   label: string;
   on: boolean;
   note?: string;
+  /** the Coffee toggle renders noticeably larger — the joke and the callback */
+  big?: boolean;
 }
 
 export const nowSection = {
@@ -228,22 +244,50 @@ export const nowSection = {
 export const nowRows: NowRow[] = [
   { label: "KISSAN review", on: true, note: "until Jul 17" },
   { label: "XLM-R 134K fine-tune", on: true },
-  { label: "Blender arc", on: true, note: "from Jul 6" },
-  { label: "Sleep schedule", on: false },
+  { label: "Coffee", on: true, note: "39% viable in Faisalabad — the model said so", big: true },
+  { label: "Sleep", on: false },
 ];
 
 export const about = {
   heading: "Designer, engineer, boxer.",
   body: [
-    "I'm an AI engineering student at the University of Agriculture Faisalabad, a graphic designer, and a national-level boxer. I grew up in an agricultural family in Faisalabad — that's the whole reason KISSAN exists.",
-    "The target is EDISS 2028, with a public log entry every day between here and there. Along the way I've learned my favorite lesson the hard way: one corrected label once bought me +15.67% accuracy. The model was never wrong; the label was.",
+    "I'm an AI engineering student, a graphic designer, and a national-level boxer. I grew up in an agricultural family in Faisalabad — that's the whole reason KISSAN exists.",
+    "The discipline is bigger than one domain, though. Every new project deliberately rotates into a field I haven't touched yet — crops this season, something new the next — and there's a public log entry every day either way.",
   ],
-  photoAlt: "Portrait of Tajwer Fatima", // placeholder slot until Taj provides a photo
+  photo: { src: "/assets/taj-photo.jpg", alt: "Tajwer Fatima" },
 };
 
 export const footer = {
   kicker: "Ready for a better résumé?",
   heading: "Show up daily. Measure honestly.",
+  cta: { label: "Write to Taj", href: "mailto:tajwerfatima8@gmail.com" },
+};
+
+/**
+ * Case study — §4.5. Verified narrative; do not alter the facts.
+ */
+export const caseStudy = {
+  id: "case",
+  kicker: "Case study · day 22",
+  heading: "The label was wrong, not the model.",
+  paragraphs: [
+    "I grew the Roman Urdu dataset from 30 to 50 sentences, retrained, and accuracy didn't move a decimal. So I stopped adding data and started reading it — hunting for the sentence the model got wrong on every single run. There was exactly one: “mein parhy lagi hn”, labeled positive, actually ambiguous at best.",
+    "I fixed that single data point — rewrote it as the unambiguous “mujhy parhna acha lagta ha” — retrained, and touched nothing else. Accuracy jumped from 67.66% to 83.33%. One sentence, +15.67 percentage points.",
+    "That day rewired how I debug. When a model underperforms now, the data gets interrogated before the architecture does.",
+  ],
+  chart: {
+    before: 67.66,
+    after: 83.33,
+    beforeLabel: "50 sentences, one bad label",
+    afterLabel: "same 50, one label fixed",
+  },
+  screenshot: {
+    src: "/assets/case-colab-cell.png",
+    alt: "Colab output: predictions table with the corrected sentence in row 9, and a classification report showing 0.83 accuracy",
+    caption: "The receipts — row 9 is the fixed sentence; the report reads 0.83.",
+  },
+  lessonLine: "The model was never wrong. The label was.",
+  closing: "More data didn't fix it. Cleaner data did.",
 };
 
 export const links = {

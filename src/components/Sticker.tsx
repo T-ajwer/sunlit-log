@@ -14,7 +14,7 @@ export default function Sticker() {
         {/* mitt */}
         <path
           d="M38 66c-9-15-4-34 13-41 17-7 36-1 42 14 5 13 0 26-10 33-3 2-7 4-11 5l-1 9-23-3v-8c-4-2-8-5-10-9Z"
-          fill="var(--color-peach)"
+          fill="var(--color-rani)"
           stroke="var(--color-ink)"
           strokeWidth="4"
           strokeLinejoin="round"
@@ -22,7 +22,7 @@ export default function Sticker() {
         {/* thumb */}
         <path
           d="M38 66c-7 0-13 5-12 11 1 6 7 9 13 8l10-2"
-          fill="var(--color-peach)"
+          fill="var(--color-rani)"
           stroke="var(--color-ink)"
           strokeWidth="4"
           strokeLinecap="round"
@@ -35,7 +35,7 @@ export default function Sticker() {
           width="31"
           height="17"
           rx="8"
-          fill="var(--color-mint)"
+          fill="var(--color-cloud)"
           stroke="var(--color-ink)"
           strokeWidth="4"
         />

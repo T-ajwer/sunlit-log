@@ -7,7 +7,7 @@ import Sticker from "./Sticker";
 
 const toneClass: Record<HeroBubble["tone"], string> = {
   cloud: "bg-cloud",
-  mint: "bg-mint/60",
+  mint: "bg-ink/5",
 };
 
 function Bubble({ bubble, positioned }: { bubble: HeroBubble; positioned: boolean }) {
@@ -26,7 +26,7 @@ function Bubble({ bubble, positioned }: { bubble: HeroBubble; positioned: boolea
           : { transform: `rotate(${bubble.rotate}deg)` }
       }
     >
-      <p className="font-mono text-[0.65rem] font-medium text-iris">{bubble.tag}</p>
+      <p className="font-mono text-[0.65rem] font-medium text-rani">{bubble.tag}</p>
       <p className="mt-1 text-sm leading-snug">{bubble.text}</p>
     </div>
   );
@@ -62,8 +62,8 @@ export default function Hero() {
     >
       {/* soft washes — imagery only, per §2.2 */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute -top-24 right-[-10%] h-[26rem] w-[26rem] rounded-full bg-mint/60 blur-3xl" />
-        <div className="absolute bottom-[-18%] left-[-8%] h-[24rem] w-[24rem] rounded-full bg-peach/70 blur-3xl" />
+        <div className="absolute -top-24 right-[-10%] h-[26rem] w-[26rem] rounded-full bg-ink/5 blur-3xl" />
+        <div className="absolute bottom-[-18%] left-[-8%] h-[24rem] w-[24rem] rounded-full bg-ink/5 blur-3xl" />
       </div>
 
       <div className="mx-auto max-w-5xl text-center">
@@ -79,7 +79,7 @@ export default function Hero() {
           className="mx-auto mt-5 max-w-3xl font-display text-[2.4rem] font-semibold leading-[1.06] tracking-tight sm:text-5xl md:text-6xl"
         >
           {before}
-          <span className="text-iris">{hero.accentWord}</span>
+          <span className="text-rani">{hero.accentWord}</span>
           {after}
         </h1>
 
@@ -120,7 +120,7 @@ export default function Hero() {
           <span className="truncate text-stone">{hero.inputPrompt}</span>
           <span
             aria-hidden="true"
-            className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-iris"
+            className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-rani"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path

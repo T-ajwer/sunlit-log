@@ -4,9 +4,9 @@ import { projects, workSection } from "../data/content";
 import type { Project, ProjectStatus } from "../data/content";
 
 const chipStyle: Record<ProjectStatus, string> = {
-  "Under review": "bg-peach/60 text-ink",
-  Deployed: "bg-mint/70 text-ink",
-  "In progress": "bg-iris/10 text-iris",
+  "Under review": "bg-rani/10 text-ink",
+  Deployed: "bg-rani/15 text-ink",
+  "In progress": "bg-rani/10 text-rani",
   Complete: "bg-ink/5 text-stone",
 };
 
@@ -16,7 +16,7 @@ function CardBody({ project }: { project: Project }) {
       <div className="flex items-start justify-between gap-3">
         <h3 className="font-display text-xl font-semibold tracking-tight">{project.title}</h3>
         {project.link && (
-          <span className="font-mono text-xs text-iris" aria-hidden="true">
+          <span className="font-mono text-xs text-rani" aria-hidden="true">
             live ↗
           </span>
         )}
@@ -63,7 +63,7 @@ export default function WorkGrid() {
     <section ref={scope} id="work" aria-label="Selected work" className="px-5 pt-28 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <header data-work-head className="max-w-2xl">
-          <p className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-iris">
+          <p className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-rani">
             Work
           </p>
           <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">

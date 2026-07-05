@@ -29,7 +29,7 @@ export default function NowBoard() {
     <section ref={scope} id="now" aria-label="Currently on the desk" className="px-5 pt-28 sm:px-8">
       <div className="mx-auto max-w-3xl">
         <header data-now-head className="max-w-2xl">
-          <p className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-iris">
+          <p className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-rani">
             Now
           </p>
           <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -57,7 +57,7 @@ export default function NowBoard() {
                 <span
                   aria-hidden="true"
                   className={`relative inline-block h-7 w-12 rounded-pill transition-colors ${
-                    row.on ? "bg-iris" : "bg-ink/15"
+                    row.on ? "bg-rani" : "bg-ink/15"
                   }`}
                 >
                   <span

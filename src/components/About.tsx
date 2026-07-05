@@ -20,24 +20,22 @@ export default function About() {
   return (
     <section ref={scope} id="about" aria-label="About Taj" className="px-5 pt-28 sm:px-8">
       <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[2fr_3fr] md:gap-16">
-        {/* photo slot — neutral placeholder until Taj provides one */}
         <div
           data-rise
-          className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl bg-mint/40 shadow-soft"
+          className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl shadow-soft"
         >
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-            <span aria-hidden="true" className="h-16 w-16 rounded-full bg-cloud/80" />
-            <span aria-hidden="true" className="h-8 w-24 rounded-t-full bg-cloud/80" />
-            <p className="mt-4 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-stone">
-              photo on its way
-            </p>
-          </div>
+          <img
+            src={about.photo.src}
+            alt={about.photo.alt}
+            className="h-full w-full object-cover"
+            loading="lazy"
+          />
         </div>
 
         <div>
           <p
             data-rise
-            className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-iris"
+            className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-rani"
           >
             About
           </p>

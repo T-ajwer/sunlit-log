@@ -1,27 +1,26 @@
 @import "tailwindcss";
 
 /*
-  SUNLIT LOG design tokens — CLAUDE.md §2.2.
-  --iris is the ONLY saturated UI color. --mint/--peach are background washes only.
+  SUNLIT LOG tokens — CLAUDE.md §2.2 (LOCKED — Swiss editorial × truck art).
+  --rani is the ONLY color. No mint, no peach, no gradients anywhere.
 */
 @theme {
   --color-paper: #f8f8f8;
   --color-cloud: #ffffff;
-  --color-ink: #16161a;
+  --color-ink: #141416;
   --color-stone: #6e6e78;
-  --color-iris: #7c6cf0;
-  --color-mint: #bff0e0;
-  --color-peach: #ffe1cf;
+  --color-rani: #e23a6e;
 
-  --font-display: "Clash Display", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-nastaliq: "Noto Nastaliq Urdu", serif;
 
   --radius-card: 24px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 8px 30px rgba(22, 22, 26, 0.07);
-  --shadow-lift: 0 14px 40px rgba(22, 22, 26, 0.11);
+  --shadow-soft: 0 8px 30px rgba(20, 20, 22, 0.07);
+  --shadow-lift: 0 14px 40px rgba(20, 20, 22, 0.11);
 }
 
 /* Spec-named aliases so tokens read exactly as in the brief */
@@ -30,13 +29,7 @@
   --cloud: var(--color-cloud);
   --ink: var(--color-ink);
   --stone: var(--color-stone);
-  --iris: var(--color-iris);
-  --mint: var(--color-mint);
-  --peach: var(--color-peach);
-}
-
-html {
-  scroll-behavior: smooth;
+  --rani: var(--color-rani);
 }
 
 body {
@@ -50,12 +43,18 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-iris);
+  outline: 2px solid var(--color-rani);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-iris) 24%, transparent);
+  background: color-mix(in srgb, var(--color-rani) 24%, transparent);
+}
+
+/* Nastaliq needs extra breathing room (§2.3) */
+.nastaliq {
+  font-family: var(--font-nastaliq);
+  line-height: 2.1;
 }
 
 /* The one playful element: sticker wiggles on hover only */

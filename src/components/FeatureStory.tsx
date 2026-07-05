@@ -10,9 +10,9 @@ import { storyBeats, storySection } from "../data/content";
 import type { StoryBeat } from "../data/content";
 
 const washBg: Record<StoryBeat["wash"], string> = {
-  mint: "bg-mint/50",
-  peach: "bg-peach/60",
-  duo: "bg-mint/40",
+  mint: "bg-ink/5",
+  peach: "bg-rani/10",
+  duo: "bg-ink/5",
 };
 
 function FieldVisual() {
@@ -26,7 +26,7 @@ function FieldVisual() {
                 <span
                   key={i}
                   className={`h-2.5 w-2.5 rounded-full ${
-                    (row + i) % 5 === 3 ? "bg-peach" : "bg-mint"
+                    (row + i) % 5 === 3 ? "bg-rani/40" : "bg-rani/30"
                   }`}
                 />
               ))}
@@ -41,9 +41,9 @@ function FieldVisual() {
         className="absolute -right-3 -top-5 flex items-center gap-1.5 rounded-pill bg-cloud px-3 py-2 shadow-soft"
         aria-hidden="true"
       >
-        <span className="h-2.5 w-2.5 rounded-full bg-peach" />
+        <span className="h-2.5 w-2.5 rounded-full bg-rani/40" />
         <span className="h-2.5 w-2.5 rounded-full bg-ink/10" />
-        <span className="h-2.5 w-2.5 rounded-full bg-mint ring-2 ring-ink/10" />
+        <span className="h-2.5 w-2.5 rounded-full bg-rani/30 ring-2 ring-ink/10" />
       </div>
     </div>
   );
@@ -78,8 +78,8 @@ function LanguageVisual() {
 function NumbersVisual() {
   const rows = [
     { label: "coffee — before", value: "10%", width: "10%", color: "bg-ink/15" },
-    { label: "coffee — real climate data", value: "39%", width: "39%", color: "bg-iris/80" },
-    { label: "advisor accuracy", value: "99.32%", width: "99.32%", color: "bg-mint" },
+    { label: "coffee — real climate data", value: "39%", width: "39%", color: "bg-rani/80" },
+    { label: "advisor accuracy", value: "99.32%", width: "99.32%", color: "bg-rani/30" },
   ];
   return (
     <div className="w-full max-w-xs rounded-card bg-cloud p-5 shadow-soft">
@@ -111,7 +111,7 @@ function BeatVisual({ beat }: { beat: StoryBeat }) {
       {beat.wash === "duo" && (
         <div
           aria-hidden="true"
-          className="absolute -bottom-10 -right-10 h-44 w-44 rounded-full bg-peach/70 blur-2xl"
+          className="absolute -bottom-10 -right-10 h-44 w-44 rounded-full bg-ink/5 blur-2xl"
         />
       )}
       {beat.number === "01" && <FieldVisual />}
@@ -198,7 +198,7 @@ export default function FeatureStory() {
     <section ref={scope} id="story" aria-label="How Taj works" className="px-5 pt-28 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <header data-story-head className="max-w-2xl">
-          <p className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-iris">
+          <p className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-rani">
             The thread
           </p>
           <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -216,13 +216,13 @@ export default function FeatureStory() {
                 className="flex py-10 md:min-h-[85vh] md:items-center md:py-0"
               >
                 <div data-beat-inner className="w-full">
-                  <p className="font-mono text-sm font-medium text-iris">{beat.number}</p>
+                  <p className="font-mono text-sm font-medium text-rani">{beat.number}</p>
                   <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                     {beat.title}
                   </h3>
                   <p className="mt-4 max-w-md text-stone">{beat.body}</p>
                   {beat.chip && (
-                    <p className="mt-5 inline-block rounded-pill bg-peach/60 px-4 py-1.5 font-mono text-xs">
+                    <p className="mt-5 inline-block rounded-pill bg-rani/10 px-4 py-1.5 font-mono text-xs">
                       {beat.chip}
                     </p>
                   )}

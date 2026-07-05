@@ -33,15 +33,9 @@ export default function About() {
         </div>
 
         <div>
-          <p
-            data-rise
-            className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-rani"
-          >
-            About
-          </p>
           <h2
             data-rise
-            className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl"
+            className="font-display text-4xl font-semibold tracking-tight sm:text-5xl"
           >
             {about.heading}
           </h2>

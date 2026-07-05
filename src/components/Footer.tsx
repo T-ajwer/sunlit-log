@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion, ENTRANCE } from "../lib/gsap";
 import { footer, links } from "../data/content";
 import { journeyDay, JOURNEY_LENGTH } from "../lib/journey";
+import SplitWords from "./SplitWords";
 
 const pill =
   "rounded-pill border border-ink/10 bg-cloud px-5 py-2.5 font-medium text-ink shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift";
@@ -12,32 +13,43 @@ export default function Footer() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
+      // section headline scrubbed into place over the section's entry (§2.4)
+      gsap.from("[data-word]", {
+        yPercent: 110,
+        ease: "none",
+        stagger: 0.06,
+        scrollTrigger: {
+          trigger: scope.current,
+          start: "top 92%",
+          end: "top 55%",
+          scrub: true,
+        },
+      });
       gsap.from("[data-rise]", {
         ...ENTRANCE,
         stagger: 0.08,
-        scrollTrigger: { trigger: scope.current, start: "top 80%", once: true },
+        scrollTrigger: { trigger: scope.current, start: "top 70%", once: true },
       });
     },
     { scope },
   );
 
   return (
-    <footer ref={scope} className="px-5 pb-10 pt-28 sm:px-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="rounded-card bg-cloud px-6 py-16 text-center shadow-soft sm:px-12 sm:py-20">
-          <p
+    <footer ref={scope} className="px-5 pb-10 pt-32 sm:px-8">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="max-w-[14ch] font-display text-[11vw] font-extrabold leading-[0.92] tracking-[-0.03em] sm:text-[8vw] xl:text-[7rem]">
+          <SplitWords text={footer.heading} />
+        </h2>
+
+        <div className="mt-12 flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          <a
             data-rise
-            className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-stone sm:text-xs"
+            href={footer.cta.href}
+            className="w-fit rounded-pill bg-rani px-8 py-4 text-lg font-medium text-white shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift"
           >
-            {footer.kicker}
-          </p>
-          <h2
-            data-rise
-            className="mx-auto mt-5 max-w-2xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl"
-          >
-            {footer.heading}
-          </h2>
-          <ul data-rise className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            {footer.cta.label}
+          </a>
+          <ul data-rise className="flex flex-wrap items-center gap-3">
             <li>
               <a href={links.github} target="_blank" rel="noreferrer" className={pill}>
                 GitHub <span aria-hidden="true">↗</span>
@@ -49,18 +61,9 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              {links.linkedin ? (
-                <a href={links.linkedin} target="_blank" rel="noreferrer" className={pill}>
-                  LinkedIn <span aria-hidden="true">↗</span>
-                </a>
-              ) : (
-                <span
-                  className="rounded-pill border border-ink/10 px-5 py-2.5 font-medium text-stone"
-                  title="Link on its way"
-                >
-                  LinkedIn — soon
-                </span>
-              )}
+              <a href={links.linkedin} target="_blank" rel="noreferrer" className={pill}>
+                LinkedIn <span aria-hidden="true">↗</span>
+              </a>
             </li>
             <li>
               <a href={links.email} className={pill}>
@@ -69,7 +72,8 @@ export default function Footer() {
             </li>
           </ul>
         </div>
-        <p className="mt-8 text-center font-mono text-xs text-stone">
+
+        <p className="mt-16 border-t border-ink/5 pt-6 text-center font-mono text-xs text-stone">
           © 2026 Tajwer Fatima · Day {journeyDay()} of {JOURNEY_LENGTH}
         </p>
       </div>

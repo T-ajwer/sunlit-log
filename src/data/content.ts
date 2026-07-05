@@ -115,117 +115,17 @@ export const storyBeats: StoryBeat[] = [
 
 export const hero = {
   heading: "AI you won't dread deploying.",
-  // The single iris-colored word in the heading (§2.2: one accent word per heading)
+  // The single rani-colored word in the headline (§2.2: one accent word per headline)
   accentWord: "dread",
   subline:
     "I'm Taj — I build measured, honest AI systems that learn whatever field they're dropped into. Crops this season, something new the next. Shown in public, every day.",
-  inputPrompt: "Ask me about the work…",
-  scrollCta: { label: "See the work", href: "#work" },
-  photo: { src: "/taj.jpeg", alt: "Tajwer Fatima" },
+  primaryCta: { label: "See the work", href: "#work" },
+  secondaryCta: { label: "Read the label story", href: "#case" },
 };
-
-/**
- * Chat-style bubbles around the hero portrait. Not testimonials (§11 forbids
- * fabricating those) — every bubble is a real receipt from §5 / the journey facts.
- */
-export interface HeroBubble {
-  tag: string;
-  text: string;
-  tone: "cloud" | "mint";
-  /** shown in the compact strip on small screens */
-  mobile?: boolean;
-  /** only rendered at lg+ to keep mid-size screens uncluttered */
-  lgOnly?: boolean;
-  /** narrower bubble so it clears the chat input bar */
-  narrow?: boolean;
-  rotate: number;
-  pos: { left?: string; right?: string; top: number };
-}
-
-export const heroBubbles: HeroBubble[] = [
-  {
-    tag: "@taj",
-    text: "I'm Taj — I build measured, honest AI for agriculture and low-resource languages. In public, every day.",
-    tone: "cloud",
-    mobile: true,
-    rotate: -1.5,
-    pos: { left: "0%", top: 8 },
-  },
-  {
-    tag: "roman urdu",
-    text: "150 sentences labeled by hand → 82% accuracy.",
-    tone: "mint",
-    mobile: true,
-    rotate: 1,
-    pos: { left: "27%", top: 44 },
-  },
-  {
-    tag: "xlm-r",
-    text: "134K corpus in training. “nhi” still argues back.",
-    tone: "cloud",
-    rotate: -1,
-    pos: { right: "14%", top: 0 },
-  },
-  {
-    tag: "kissan",
-    text: "Under review at IEEE ISMAR 2026 — notification Jul 17.",
-    tone: "mint",
-    mobile: true,
-    rotate: 1.5,
-    pos: { right: "0%", top: 95 },
-  },
-  {
-    tag: "day 22",
-    text: "One corrected label = +15.67%. The model was never wrong; the label was.",
-    tone: "mint",
-    mobile: true,
-    rotate: -2,
-    pos: { left: "1%", top: 200 },
-  },
-  {
-    tag: "agri advisor",
-    text: "99.32% accuracy, 22 crops — SHAP shows the why.",
-    tone: "cloud",
-    rotate: 1.5,
-    pos: { right: "1%", top: 215 },
-  },
-  {
-    tag: "skin classifier",
-    text: "Generalization gap: 33% → 1%.",
-    tone: "cloud",
-    rotate: -1,
-    pos: { left: "9%", top: 340 },
-  },
-  {
-    tag: "coffee",
-    text: "Viability 10% → 39% on real Faisalabad climate data.",
-    tone: "mint",
-    rotate: 2,
-    pos: { right: "6%", top: 350 },
-  },
-  {
-    tag: "day 9",
-    text: "The validation bug: shuffle=False.",
-    tone: "mint",
-    lgOnly: true,
-    narrow: true,
-    rotate: -1.5,
-    pos: { left: "0%", top: 452 },
-  },
-  {
-    tag: "day 27",
-    text: "5,000+ impressions on one honest post.",
-    tone: "cloud",
-    lgOnly: true,
-    narrow: true,
-    rotate: 1,
-    pos: { right: "0%", top: 455 },
-  },
-];
 
 export const workSection = {
   heading: "Built for how research actually goes.",
-  intro: "Six projects, real metrics, failures included.",
+  intro: "Seven projects, real metrics, failures included.",
 };
 
 export interface NowRow {
@@ -258,7 +158,6 @@ export const about = {
 };
 
 export const footer = {
-  kicker: "Ready for a better résumé?",
   heading: "Show up daily. Measure honestly.",
   cta: { label: "Write to Taj", href: "mailto:tajwerfatima8@gmail.com" },
 };
@@ -293,8 +192,7 @@ export const caseStudy = {
 export const links = {
   github: "https://github.com/T-ajwer",
   huggingface: "https://huggingface.co/Tajwer",
-  // NEEDS-TAJ: exact LinkedIn URL before shipping the footer
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/tajwer-fatima-71822130b",
   email: "mailto:tajwerfatima8@gmail.com",
 };
 

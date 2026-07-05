@@ -1,53 +1,35 @@
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion, ENTRANCE } from "../lib/gsap";
-import { hero, heroBubbles, links } from "../data/content";
-import type { HeroBubble } from "../data/content";
+import { hero } from "../data/content";
 import { journeyDayPadded, JOURNEY_LENGTH } from "../lib/journey";
 import Sticker from "./Sticker";
-
-const toneClass: Record<HeroBubble["tone"], string> = {
-  cloud: "bg-cloud",
-  mint: "bg-ink/5",
-};
-
-function Bubble({ bubble, positioned }: { bubble: HeroBubble; positioned: boolean }) {
-  return (
-    <div
-      data-bubble
-      className={`${positioned ? `absolute ${bubble.narrow ? "max-w-[170px]" : "max-w-[240px]"} ${bubble.lgOnly ? "hidden lg:block" : "hidden sm:block"}` : "max-w-[280px]"} rounded-2xl rounded-bl-md px-4 py-3 shadow-soft ${toneClass[bubble.tone]}`}
-      style={
-        positioned
-          ? {
-              left: bubble.pos.left,
-              right: bubble.pos.right,
-              top: bubble.pos.top,
-              transform: `rotate(${bubble.rotate}deg)`,
-            }
-          : { transform: `rotate(${bubble.rotate}deg)` }
-      }
-    >
-      <p className="font-mono text-[0.65rem] font-medium text-rani">{bubble.tag}</p>
-      <p className="mt-1 text-sm leading-snug">{bubble.text}</p>
-    </div>
-  );
-}
+import SplitWords from "./SplitWords";
 
 export default function Hero() {
   const scope = useRef<HTMLElement>(null);
-  const [before, after] = hero.heading.split(hero.accentWord);
 
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      gsap.from("[data-rise]", { ...ENTRANCE, stagger: 0.09, delay: 0.1 });
-      gsap.from("[data-bubble]", {
-        y: 18,
-        opacity: 0,
-        scale: 0.94,
-        duration: 0.55,
+      // poster headline: words shear in and settle (§2.4)
+      gsap.from("[data-word]", {
+        yPercent: 110,
+        skewY: 7,
+        duration: 0.9,
         ease: "power3.out",
-        stagger: { each: 0.06, from: "random" },
-        delay: 0.35,
+        stagger: 0.07,
+      });
+      gsap.from("[data-rise]", { ...ENTRANCE, stagger: 0.09, delay: 0.5 });
+      // then the words drift slightly apart as the hero scrolls away
+      gsap.to("[data-wordwrap]", {
+        y: (i) => -8 - (i % 3) * 14,
+        ease: "none",
+        scrollTrigger: {
+          trigger: scope.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
       });
     },
     { scope },
@@ -58,15 +40,9 @@ export default function Hero() {
       ref={scope}
       id="top"
       aria-label="Introduction"
-      className="relative isolate overflow-hidden px-5 pb-16 pt-28 sm:px-8 sm:pt-32"
+      className="relative flex min-h-[92svh] flex-col justify-center px-5 pb-16 pt-32 sm:px-8"
     >
-      {/* soft washes — imagery only, per §2.2 */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute -top-24 right-[-10%] h-[26rem] w-[26rem] rounded-full bg-ink/5 blur-3xl" />
-        <div className="absolute bottom-[-18%] left-[-8%] h-[24rem] w-[24rem] rounded-full bg-ink/5 blur-3xl" />
-      </div>
-
-      <div className="mx-auto max-w-5xl text-center">
+      <div className="mx-auto w-full max-w-7xl">
         <p
           data-rise
           className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-stone sm:text-xs"
@@ -74,74 +50,34 @@ export default function Hero() {
           Field log · Day {journeyDayPadded()} of {JOURNEY_LENGTH} · Faisalabad
         </p>
 
-        <h1
-          data-rise
-          className="mx-auto mt-5 max-w-3xl font-display text-[2.4rem] font-semibold leading-[1.06] tracking-tight sm:text-5xl md:text-6xl"
-        >
-          {before}
-          <span className="text-rani">{hero.accentWord}</span>
-          {after}
-        </h1>
-
-        {/* compact bubble strip — small screens only */}
-        <div className="mt-8 flex flex-wrap items-start justify-center gap-3 sm:hidden">
-          {heroBubbles
-            .filter((bubble) => bubble.mobile)
-            .map((bubble) => (
-              <Bubble key={bubble.tag} bubble={bubble} positioned={false} />
-            ))}
-        </div>
-
-        {/* the collage stage: portrait bottom-center, receipts floating around */}
-        <div className="relative mx-auto mt-8 max-w-4xl sm:mt-2 sm:pt-40">
-          <div data-rise className="relative mx-auto w-[260px] sm:w-[380px]">
-            <img
-              src={hero.photo.src}
-              alt={hero.photo.alt}
-              width={724}
-              height={682}
-              className="w-full rounded-t-[28px] grayscale"
-            />
-            <div className="absolute -right-6 -top-7 sm:-right-10">
-              <Sticker />
-            </div>
+        <div className="relative mt-6">
+          <h1 className="max-w-[12ch] font-display text-[13.5vw] font-extrabold leading-[0.92] tracking-[-0.03em] sm:text-[11vw] xl:text-[10rem]">
+            <SplitWords text={hero.heading} accent={hero.accentWord} />
+          </h1>
+          <div data-rise className="absolute right-2 top-[-2.5rem] sm:right-[6%] sm:top-[-1.5rem]">
+            <Sticker />
           </div>
-          {heroBubbles.map((bubble) => (
-            <Bubble key={bubble.tag} bubble={bubble} positioned />
-          ))}
         </div>
 
-        {/* chat input bar, floating over the portrait bottom like the reference */}
-        <a
-          data-rise
-          href={links.email}
-          className="relative z-10 mx-auto -mt-8 flex w-[min(100%,540px)] items-center justify-between gap-4 rounded-pill border border-ink/5 bg-cloud py-2.5 pl-6 pr-2.5 text-left shadow-lift transition-transform duration-200 hover:-translate-y-0.5"
-        >
-          <span className="truncate text-stone">{hero.inputPrompt}</span>
-          <span
-            aria-hidden="true"
-            className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-rani"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M2 8h10M8.5 3.5 13 8l-4.5 4.5"
-                stroke="#fff"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-        </a>
-
-        <p data-rise className="mt-6">
-          <a
-            href={hero.scrollCta.href}
-            className="rounded-pill px-3 py-1.5 font-mono text-xs uppercase tracking-[0.18em] text-stone transition-colors hover:text-ink"
-          >
-            {hero.scrollCta.label} ↓
-          </a>
-        </p>
+        <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <p data-rise className="max-w-xl text-lg text-stone">
+            {hero.subline}
+          </p>
+          <div data-rise className="flex flex-none flex-wrap items-center gap-3">
+            <a
+              href={hero.primaryCta.href}
+              className="rounded-pill bg-rani px-7 py-3.5 font-medium text-white shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift"
+            >
+              {hero.primaryCta.label}
+            </a>
+            <a
+              href={hero.secondaryCta.href}
+              className="rounded-pill border border-ink/10 bg-cloud/60 px-7 py-3.5 font-medium text-ink transition-colors duration-200 hover:bg-ink/5"
+            >
+              {hero.secondaryCta.label}
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

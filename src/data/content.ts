@@ -24,6 +24,7 @@ export const projects: Project[] = [
     metric: "5-page IEEE paper",
     status: "Under review",
     statusDetail: "ISMAR 2026 XRMemory Workshop · notification Jul 17",
+    thumb: "/assets/kissan-fig1.png",
   },
   {
     title: "Roman Urdu Sentiment Analyzer",
@@ -32,6 +33,7 @@ export const projects: Project[] = [
     metric: "82% accuracy",
     status: "Deployed",
     link: "https://huggingface.co/spaces/Tajwer/roman_urdu_sentiment",
+    thumb: "/assets/sentiment-space.png",
   },
   {
     title: "Pakistan Agriculture Advisor",
@@ -40,6 +42,7 @@ export const projects: Project[] = [
     metric: "99.32% accuracy · SHAP",
     status: "Deployed",
     link: "https://github.com/T-ajwer/pakistan-agriculture-advisor",
+    thumb: "/assets/agri-app.png",
   },
   {
     title: "XLM-R fine-tune",
@@ -47,6 +50,7 @@ export const projects: Project[] = [
       "Fine-tuning XLM-RoBERTa on a 134K Roman Urdu corpus. The overfitting and negation findings are part of the work.",
     metric: "76.7% val acc (epoch 3)",
     status: "In progress",
+    thumb: "/assets/xlmr-loss-curves.png",
   },
   {
     title: "Skin Disease Classifier",
@@ -141,6 +145,7 @@ export const hero = {
 
 export const workSection = {
   heading: "Built for how research actually goes.",
+  accentWord: "actually",
   intro: "Seven projects, real metrics, failures included.",
 };
 
@@ -154,6 +159,7 @@ export interface NowRow {
 
 export const nowSection = {
   heading: "Currently on the desk.",
+  accentWord: "desk",
   intro: "An honest status board. The toggles don't lie.",
 };
 
@@ -166,6 +172,7 @@ export const nowRows: NowRow[] = [
 
 export const about = {
   heading: "Designer, engineer, boxer.",
+  accentWord: "boxer",
   body: [
     "I'm an AI engineering student, a graphic designer, and a national-level boxer. I grew up in an agricultural family in Faisalabad — that's the whole reason KISSAN exists.",
     "The discipline is bigger than one domain, though. Every new project deliberately rotates into a field I haven't touched yet — crops this season, something new the next — and there's a public log entry every day either way.",

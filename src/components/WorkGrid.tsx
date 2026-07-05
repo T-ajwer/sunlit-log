@@ -2,10 +2,11 @@ import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion, ENTRANCE } from "../lib/gsap";
 import { projects, workSection } from "../data/content";
 import type { Project, ProjectStatus } from "../data/content";
+import SplitWords from "./SplitWords";
 
 const chipStyle: Record<ProjectStatus, string> = {
   "Under review": "bg-rani/10 text-ink",
-  Deployed: "bg-rani/15 text-ink",
+  Deployed: "bg-rani text-white",
   "In progress": "bg-rani/10 text-rani",
   Complete: "bg-ink/5 text-stone",
 };
@@ -13,8 +14,18 @@ const chipStyle: Record<ProjectStatus, string> = {
 function CardBody({ project }: { project: Project }) {
   return (
     <>
+      {project.thumb && (
+        <div className="mb-5 overflow-hidden rounded-[14px] bg-paper">
+          <img
+            src={project.thumb}
+            alt=""
+            loading="lazy"
+            className="h-40 w-full object-cover object-top"
+          />
+        </div>
+      )}
       <div className="flex items-start justify-between gap-3">
-        <h3 className="font-display text-xl font-semibold tracking-tight">{project.title}</h3>
+        <h3 className="font-display text-xl font-bold tracking-tight">{project.title}</h3>
         {project.link && (
           <span className="font-mono text-xs text-rani" aria-hidden="true">
             live ↗
@@ -43,14 +54,21 @@ export default function WorkGrid() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      gsap.from("[data-work-head]", {
-        ...ENTRANCE,
-        scrollTrigger: { trigger: scope.current, start: "top 75%", once: true },
+      gsap.from("[data-work-head] [data-word]", {
+        yPercent: 110,
+        ease: "none",
+        stagger: 0.05,
+        scrollTrigger: {
+          trigger: "[data-work-head]",
+          start: "top 92%",
+          end: "top 55%",
+          scrub: true,
+        },
       });
       gsap.from("[data-card]", {
         ...ENTRANCE,
         stagger: 0.07,
-        scrollTrigger: { trigger: "[data-card]", start: "top 82%", once: true },
+        scrollTrigger: { trigger: "[data-card]", start: "top 85%", once: true },
       });
     },
     { scope },
@@ -60,13 +78,13 @@ export default function WorkGrid() {
     "flex h-full flex-col rounded-card bg-cloud p-6 shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lift sm:p-7";
 
   return (
-    <section ref={scope} id="work" aria-label="Selected work" className="px-5 pt-28 sm:px-8">
+    <section ref={scope} id="work" aria-label="Selected work" className="px-5 pt-32 sm:px-8">
       <div className="mx-auto max-w-6xl">
-        <header data-work-head className="max-w-2xl">
-          <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-            {workSection.heading}
+        <header data-work-head className="max-w-4xl">
+          <h2 className="font-display text-[9.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-[7vw] xl:text-[6.5rem]">
+            <SplitWords text={workSection.heading} accent={workSection.accentWord} />
           </h2>
-          <p className="mt-4 text-lg text-stone">{workSection.intro}</p>
+          <p className="mt-6 text-lg text-stone">{workSection.intro}</p>
         </header>
 
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

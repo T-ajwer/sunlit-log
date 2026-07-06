@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 /*
-  SUNLIT LOG tokens, "court & neon" luxe theme (Taj's direction, Jul 6 2026).
-  Supersedes the CLAUDE.md §2.2 light tokens.
-  Roles: paper = page bg (deep navy) · cloud = card surface · ink = primary
-  text (cream) · stone = secondary text · rani = interactive accent (neon
-  lime) · butter = display accent · burgundy = wash/chip accent.
+  SUNLIT LOG tokens, "portrait" theme (matched to Taj's pixel-art
+  illustration: near-black hijab, raspberry shirt, warm tan skin).
+  Roles: paper = page bg · cloud = card surface · ink = primary text ·
+  stone = secondary text · rani = interactive accent (raspberry) ·
+  butter = display accent (warm tan) · burgundy = wash/chip accent.
 */
 @theme {
-  --color-paper: #0e1d35;
-  --color-cloud: #152743;
-  --color-ink: #f2ede2;
-  --color-stone: #9fabc3;
-  --color-rani: #c8f14f;
-  --color-butter: #f0dc9b;
-  --color-burgundy: #6b2438;
+  --color-paper: #131013;
+  --color-cloud: #1e181c;
+  --color-ink: #f2e9e0;
+  --color-stone: #ab9ca4;
+  --color-rani: #c22b5c;
+  --color-butter: #e6b792;
+  --color-burgundy: #6e1b38;
 
   --font-display: "Melodrama", "Switzer", serif;
   --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif;
@@ -24,8 +24,8 @@
   --radius-card: 24px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 10px 34px rgba(4, 10, 22, 0.45);
-  --shadow-lift: 0 18px 50px rgba(4, 10, 22, 0.62);
+  --shadow-soft: 0 10px 34px rgba(8, 5, 8, 0.5);
+  --shadow-lift: 0 18px 50px rgba(8, 5, 8, 0.66);
 }
 
 /* Spec-named aliases */

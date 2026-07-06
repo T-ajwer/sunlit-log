@@ -36,11 +36,30 @@ export default function Hero() {
       aria-label="Introduction"
       className="relative flex min-h-[92svh] flex-col justify-center overflow-hidden px-5 pb-16 pt-32 sm:px-8"
     >
-      {/* soft stage light, like a spotlight on court */}
+      {/* soft stage light behind the composition */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(58%_46%_at_50%_8%,rgba(242,237,226,0.08),transparent_70%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(58%_46%_at_62%_30%,rgba(230,183,146,0.1),transparent_70%)]"
       />
+
+      {/* the portrait, in front of the poster type like the reference */}
+      <div
+        data-rise
+        className="pointer-events-none absolute bottom-0 right-0 z-10 hidden md:block md:w-[30vw] md:max-w-[480px] lg:right-[4%]"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-[-15%] bottom-0 top-1/4 rounded-full bg-[radial-gradient(50%_50%_at_50%_60%,rgba(194,43,92,0.22),transparent_70%)] blur-2xl"
+        />
+        <img
+          src="/assets/taj-hero.png"
+          alt="Pixel-art portrait of Tajwer Fatima"
+          className="relative w-full drop-shadow-[0_24px_60px_rgba(8,5,8,0.6)]"
+          onError={(e) => {
+            (e.currentTarget.parentElement as HTMLElement).style.display = "none";
+          }}
+        />
+      </div>
 
       <div className="mx-auto w-full max-w-7xl">
         <p
@@ -59,7 +78,19 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        {/* mobile: portrait sits in flow, centered under the headline */}
+        <div data-rise className="pointer-events-none relative mx-auto mt-8 w-60 md:hidden">
+          <img
+            src="/assets/taj-hero.png"
+            alt="Pixel-art portrait of Tajwer Fatima"
+            className="w-full drop-shadow-[0_18px_44px_rgba(8,5,8,0.6)]"
+            onError={(e) => {
+              (e.currentTarget.parentElement as HTMLElement).style.display = "none";
+            }}
+          />
+        </div>
+
+        <div className="relative z-20 mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between md:pr-[30vw] lg:pr-[26vw]">
           <p data-rise className="max-w-xl text-lg text-stone">
             {hero.subline}
           </p>

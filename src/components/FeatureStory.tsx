@@ -121,7 +121,7 @@ export default function FeatureStory() {
     <section ref={scope} id="story" aria-label="How Taj works" className="px-5 pt-32 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <header data-story-head className="max-w-3xl">
-          <h2 className="font-display text-[9.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-[7vw] xl:text-[6.5rem]">
+          <h2 className="font-display text-[10.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] xl:text-[8.5rem]">
             <SplitWords text={storySection.heading} accent={storySection.accentWord} />
           </h2>
           <p className="mt-6 text-lg text-stone">{storySection.intro}</p>
@@ -136,7 +136,7 @@ export default function FeatureStory() {
                 className="flex py-10 md:min-h-[80vh] md:items-center md:py-0"
               >
                 <div data-beat-inner className="w-full">
-                  <p className="font-mono text-sm font-medium text-rani">{beat.number}</p>
+                  <p className="font-mono text-xl font-bold text-rani">{beat.number}</p>
                   <h3 className="mt-3 font-display text-2xl font-bold tracking-tight sm:text-3xl">
                     {beat.title}
                   </h3>

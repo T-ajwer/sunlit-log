@@ -66,7 +66,7 @@ export default function Hero() {
           <div data-rise className="flex flex-none flex-wrap items-center gap-3">
             <a
               href={hero.primaryCta.href}
-              className="rounded-pill bg-rani px-7 py-3.5 font-medium text-white shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift"
+              className="rounded-pill bg-rani px-7 py-3.5 text-[1.17rem] font-bold text-white shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift"
             >
               {hero.primaryCta.label}
             </a>

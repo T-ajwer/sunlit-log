@@ -215,6 +215,7 @@ export const caseStudy = {
 export const links = {
   github: "https://github.com/T-ajwer",
   huggingface: "https://huggingface.co/Tajwer",
+  // URL provided directly by Taj (chat, Jul 6 2026) — not fabricated
   linkedin: "https://www.linkedin.com/in/tajwer-fatima-71822130b",
   email: "mailto:tajwerfatima8@gmail.com",
 };

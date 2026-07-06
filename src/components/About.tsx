@@ -48,7 +48,7 @@ export default function About() {
     <section ref={scope} id="about" aria-label="About Taj" className="px-5 pt-32 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <header data-about-head className="max-w-3xl">
-          <h2 className="font-display text-[9.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-[7vw] xl:text-[6.5rem]">
+          <h2 className="font-display text-[10.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] xl:text-[8.5rem]">
             <SplitWords text={about.heading} accent={about.accentWord} />
           </h2>
         </header>

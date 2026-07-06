@@ -89,7 +89,7 @@ export default function CaseStudy() {
         </p>
         <h2
           data-split
-          className="mt-5 max-w-[16ch] font-display text-[9.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-[7vw] xl:text-[6.5rem]"
+          className="mt-5 max-w-[16ch] font-display text-[10.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] xl:text-[8.5rem]"
         >
           <SplitWords text={caseStudy.heading} accent="label" />
         </h2>
@@ -156,7 +156,7 @@ export default function CaseStudy() {
 
         <p
           data-split
-          className="mt-24 max-w-[18ch] font-display text-[8vw] font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-[6vw] xl:text-[5rem]"
+          className="mt-24 max-w-[18ch] font-display text-[10vw] font-extrabold leading-[0.95] tracking-[-0.03em] xl:text-[7.5rem]"
         >
           <SplitWords text={caseStudy.lessonLine} accent="label" />
         </p>

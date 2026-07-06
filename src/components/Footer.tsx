@@ -37,7 +37,7 @@ export default function Footer() {
   return (
     <footer ref={scope} className="px-5 pb-10 pt-32 sm:px-8">
       <div className="mx-auto max-w-7xl">
-        <h2 className="max-w-[14ch] font-display text-[11vw] font-extrabold leading-[0.92] tracking-[-0.03em] sm:text-[8vw] xl:text-[7rem]">
+        <h2 className="max-w-[14ch] font-display text-[11vw] font-extrabold leading-[0.92] tracking-[-0.03em] xl:text-[8.5rem]">
           <SplitWords text={footer.heading} />
         </h2>
 
@@ -45,7 +45,7 @@ export default function Footer() {
           <a
             data-rise
             href={footer.cta.href}
-            className="w-fit rounded-pill bg-rani px-8 py-4 text-lg font-medium text-white shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift"
+            className="w-fit rounded-pill bg-rani px-8 py-4 text-[1.17rem] font-bold text-white shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift"
           >
             {footer.cta.label}
           </a>

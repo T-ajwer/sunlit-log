@@ -4,10 +4,11 @@ import { projects, workSection } from "../data/content";
 import type { Project, ProjectStatus } from "../data/content";
 import SplitWords from "./SplitWords";
 
+// tinted chips with ink text — small white-on-rani text fails WCAG 4.5:1
 const chipStyle: Record<ProjectStatus, string> = {
   "Under review": "bg-rani/10 text-ink",
-  Deployed: "bg-rani text-white",
-  "In progress": "bg-rani/10 text-rani",
+  Deployed: "bg-rani/15 text-ink",
+  "In progress": "bg-ink/5 text-ink",
   Complete: "bg-ink/5 text-stone",
 };
 
@@ -27,7 +28,7 @@ function CardBody({ project }: { project: Project }) {
       <div className="flex items-start justify-between gap-3">
         <h3 className="font-display text-xl font-bold tracking-tight">{project.title}</h3>
         {project.link && (
-          <span className="font-mono text-xs text-rani" aria-hidden="true">
+          <span className="font-mono text-xs text-stone" aria-hidden="true">
             live ↗
           </span>
         )}
@@ -81,7 +82,7 @@ export default function WorkGrid() {
     <section ref={scope} id="work" aria-label="Selected work" className="px-5 pt-32 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <header data-work-head className="max-w-4xl">
-          <h2 className="font-display text-[9.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-[7vw] xl:text-[6.5rem]">
+          <h2 className="font-display text-[10.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] xl:text-[8.5rem]">
             <SplitWords text={workSection.heading} accent={workSection.accentWord} />
           </h2>
           <p className="mt-6 text-lg text-stone">{workSection.intro}</p>

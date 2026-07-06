@@ -40,7 +40,7 @@ export default function NowBoard() {
     <section ref={scope} id="now" aria-label="Currently on the desk" className="px-5 pt-32 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <header data-now-head className="max-w-3xl">
-          <h2 className="font-display text-[9.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-[7vw] xl:text-[6.5rem]">
+          <h2 className="font-display text-[10.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] xl:text-[8.5rem]">
             <SplitWords text={nowSection.heading} accent={nowSection.accentWord} />
           </h2>
           <p className="mt-6 text-lg text-stone">{nowSection.intro}</p>

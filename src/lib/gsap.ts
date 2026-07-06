@@ -7,12 +7,20 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export const prefersReducedMotion = (): boolean =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Shared entrance: rise + fade per §2.4. Skips itself under reduced motion. */
+/** Shared entrance: rise + fade. Exponential ease-out for glide, no bounce. */
 export const ENTRANCE = {
   y: 32,
   opacity: 0,
-  duration: 0.7,
-  ease: "power3.out",
+  duration: 0.8,
+  ease: "expo.out",
+} as const;
+
+/** Word reveal for split headlines: plays once, smooth, never scroll-scrubbed. */
+export const WORD_REVEAL = {
+  yPercent: 110,
+  duration: 1.1,
+  ease: "expo.out",
+  stagger: 0.06,
 } as const;
 
 export { gsap, ScrollTrigger, useGSAP };

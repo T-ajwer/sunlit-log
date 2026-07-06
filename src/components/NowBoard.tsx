@@ -11,14 +11,10 @@ export default function NowBoard() {
       if (prefersReducedMotion()) return;
       gsap.from("[data-now-head] [data-word]", {
         yPercent: 110,
-        ease: "none",
+        duration: 1.1,
+        ease: "expo.out",
         stagger: 0.06,
-        scrollTrigger: {
-          trigger: "[data-now-head]",
-          start: "top 92%",
-          end: "top 55%",
-          scrub: true,
-        },
+        scrollTrigger: { trigger: "[data-now-head]", start: "top 85%", once: true },
       });
       gsap.from("[data-now-card]", {
         ...ENTRANCE,
@@ -40,7 +36,7 @@ export default function NowBoard() {
     <section ref={scope} id="now" aria-label="Currently on the desk" className="px-5 pt-32 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <header data-now-head className="max-w-3xl">
-          <h2 className="font-display text-[10.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] xl:text-[8.5rem]">
+          <h2 className="font-display text-[10.5vw] font-semibold leading-[1.02] tracking-[-0.01em] xl:text-[8.5rem]">
             <SplitWords text={nowSection.heading} accent={nowSection.accentWord} />
           </h2>
           <p className="mt-6 text-lg text-stone">{nowSection.intro}</p>
@@ -70,7 +66,7 @@ export default function NowBoard() {
                 >
                   <span
                     {...(row.on ? { "data-knob-on": true } : {})}
-                    className={`absolute rounded-full bg-cloud shadow-soft ${
+                    className={`absolute rounded-full bg-ink shadow-soft ${
                       row.big
                         ? `top-1 h-8 w-8 ${row.on ? "left-[30px]" : "left-1"}`
                         : `top-1 h-5 w-5 ${row.on ? "left-[22px]" : "left-1"}`

@@ -1,17 +1,22 @@
 @import "tailwindcss";
 
 /*
-  SUNLIT LOG tokens — CLAUDE.md §2.2 (LOCKED — Swiss editorial × truck art).
-  --rani is the ONLY color. No mint, no peach, no gradients anywhere.
+  SUNLIT LOG tokens, "court & neon" luxe theme (Taj's direction, Jul 6 2026).
+  Supersedes the CLAUDE.md §2.2 light tokens.
+  Roles: paper = page bg (deep navy) · cloud = card surface · ink = primary
+  text (cream) · stone = secondary text · rani = interactive accent (neon
+  lime) · butter = display accent · burgundy = wash/chip accent.
 */
 @theme {
-  --color-paper: #f8f8f8;
-  --color-cloud: #ffffff;
-  --color-ink: #141416;
-  --color-stone: #6e6e78;
-  --color-rani: #e23a6e;
+  --color-paper: #0e1d35;
+  --color-cloud: #152743;
+  --color-ink: #f2ede2;
+  --color-stone: #9fabc3;
+  --color-rani: #c8f14f;
+  --color-butter: #f0dc9b;
+  --color-burgundy: #6b2438;
 
-  --font-display: "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Melodrama", "Switzer", serif;
   --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-nastaliq: "Noto Nastaliq Urdu", serif;
@@ -19,17 +24,19 @@
   --radius-card: 24px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 8px 30px rgba(20, 20, 22, 0.07);
-  --shadow-lift: 0 14px 40px rgba(20, 20, 22, 0.11);
+  --shadow-soft: 0 10px 34px rgba(4, 10, 22, 0.45);
+  --shadow-lift: 0 18px 50px rgba(4, 10, 22, 0.62);
 }
 
-/* Spec-named aliases so tokens read exactly as in the brief */
+/* Spec-named aliases */
 :root {
   --paper: var(--color-paper);
   --cloud: var(--color-cloud);
   --ink: var(--color-ink);
   --stone: var(--color-stone);
   --rani: var(--color-rani);
+  --butter: var(--color-butter);
+  --burgundy: var(--color-burgundy);
 }
 
 body {
@@ -48,10 +55,11 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-rani) 24%, transparent);
+  background: color-mix(in srgb, var(--color-rani) 30%, transparent);
+  color: var(--color-paper);
 }
 
-/* Nastaliq needs extra breathing room (§2.3) */
+/* Nastaliq needs extra breathing room */
 .nastaliq {
   font-family: var(--font-nastaliq);
   line-height: 2.1;

@@ -11,14 +11,10 @@ export default function About() {
       if (prefersReducedMotion()) return;
       gsap.from("[data-about-head] [data-word]", {
         yPercent: 110,
-        ease: "none",
+        duration: 1.1,
+        ease: "expo.out",
         stagger: 0.06,
-        scrollTrigger: {
-          trigger: "[data-about-head]",
-          start: "top 92%",
-          end: "top 55%",
-          scrub: true,
-        },
+        scrollTrigger: { trigger: "[data-about-head]", start: "top 85%", once: true },
       });
       gsap.from("[data-rise]", {
         ...ENTRANCE,
@@ -48,7 +44,7 @@ export default function About() {
     <section ref={scope} id="about" aria-label="About Taj" className="px-5 pt-32 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <header data-about-head className="max-w-3xl">
-          <h2 className="font-display text-[10.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] xl:text-[8.5rem]">
+          <h2 className="font-display text-[10.5vw] font-semibold leading-[1.02] tracking-[-0.01em] xl:text-[8.5rem]">
             <SplitWords text={about.heading} accent={about.accentWord} />
           </h2>
         </header>

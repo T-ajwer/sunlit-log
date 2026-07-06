@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { gsap, useGSAP, prefersReducedMotion, ENTRANCE } from "../lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion, ENTRANCE, WORD_REVEAL } from "../lib/gsap";
 import { hero } from "../data/content";
 import { journeyDayPadded, JOURNEY_LENGTH } from "../lib/journey";
 import Sticker from "./Sticker";
@@ -11,24 +11,18 @@ export default function Hero() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      // poster headline: words shear in and settle (§2.4)
-      gsap.from("[data-word]", {
-        yPercent: 110,
-        skewY: 7,
-        duration: 0.9,
-        ease: "power3.out",
-        stagger: 0.07,
-      });
+      // headline words settle in once, smooth exponential glide
+      gsap.from("[data-word]", { ...WORD_REVEAL, stagger: 0.07 });
       gsap.from("[data-rise]", { ...ENTRANCE, stagger: 0.09, delay: 0.5 });
-      // then the words drift slightly apart as the hero scrolls away
+      // gentle drift apart as the hero scrolls away (smoothed by Lenis)
       gsap.to("[data-wordwrap]", {
-        y: (i) => -8 - (i % 3) * 14,
+        y: (i) => -6 - (i % 3) * 10,
         ease: "none",
         scrollTrigger: {
           trigger: scope.current,
           start: "top top",
           end: "bottom top",
-          scrub: true,
+          scrub: 0.6,
         },
       });
     },
@@ -40,8 +34,14 @@ export default function Hero() {
       ref={scope}
       id="top"
       aria-label="Introduction"
-      className="relative flex min-h-[92svh] flex-col justify-center px-5 pb-16 pt-32 sm:px-8"
+      className="relative flex min-h-[92svh] flex-col justify-center overflow-hidden px-5 pb-16 pt-32 sm:px-8"
     >
+      {/* soft stage light, like a spotlight on court */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(58%_46%_at_50%_8%,rgba(242,237,226,0.08),transparent_70%)]"
+      />
+
       <div className="mx-auto w-full max-w-7xl">
         <p
           data-rise
@@ -51,7 +51,7 @@ export default function Hero() {
         </p>
 
         <div className="relative mt-6">
-          <h1 className="max-w-[12ch] font-display text-[13.5vw] font-extrabold leading-[0.92] tracking-[-0.03em] sm:text-[11vw] xl:text-[10rem]">
+          <h1 className="max-w-[12ch] font-display text-[13vw] font-semibold leading-[1.02] tracking-[-0.01em] sm:text-[11vw] xl:text-[10rem]">
             <SplitWords text={hero.heading} accent={hero.accentWord} />
           </h1>
           <div data-rise className="absolute right-2 top-[-2.5rem] sm:right-[6%] sm:top-[-1.5rem]">
@@ -66,13 +66,13 @@ export default function Hero() {
           <div data-rise className="flex flex-none flex-wrap items-center gap-3">
             <a
               href={hero.primaryCta.href}
-              className="rounded-pill bg-rani px-7 py-3.5 text-[1.17rem] font-bold text-white shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift"
+              className="rounded-pill bg-rani px-7 py-3.5 text-[1.17rem] font-bold text-paper shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift"
             >
               {hero.primaryCta.label}
             </a>
             <a
               href={hero.secondaryCta.href}
-              className="rounded-pill border border-ink/10 bg-cloud/60 px-7 py-3.5 font-medium text-ink transition-colors duration-200 hover:bg-ink/5"
+              className="rounded-pill border border-ink/15 bg-cloud/50 px-7 py-3.5 font-medium text-ink transition-colors duration-200 hover:bg-ink/10"
             >
               {hero.secondaryCta.label}
             </a>

@@ -1,11 +1,19 @@
 /**
- * Splits a headline into per-word spans for GSAP choreography (§2.4).
- * Outer span ([data-wordwrap]) clips the shear/settle; inner span ([data-word])
+ * Splits a headline into per-word spans for GSAP choreography.
+ * Outer span ([data-wordwrap]) clips the reveal; inner span ([data-word])
  * is the animation target. Padding compensates for descender clipping.
  * Trailing gap is a non-breaking space: normal trailing spaces collapse inside
  * inline-blocks, which would weld the words together.
  */
-export default function SplitWords({ text, accent }: { text: string; accent?: string }) {
+export default function SplitWords({
+  text,
+  accent,
+  accentClass = "text-butter",
+}: {
+  text: string;
+  accent?: string;
+  accentClass?: string;
+}) {
   const words = text.split(" ");
   return (
     <>
@@ -13,16 +21,16 @@ export default function SplitWords({ text, accent }: { text: string; accent?: st
         <span
           key={`${word}-${i}`}
           data-wordwrap
-          className="inline-block overflow-hidden align-top pb-[0.1em] -mb-[0.1em]"
+          className="inline-block overflow-hidden align-top pb-[0.12em] -mb-[0.12em]"
         >
           <span
             data-word
             className={`inline-block ${
-              accent && word.replace(/[.,!?]/g, "") === accent ? "text-rani" : ""
+              accent && word.replace(/[.,!?]/g, "") === accent ? accentClass : ""
             }`}
           >
             {word}
-            {i < words.length - 1 ? " " : ""}
+            {i < words.length - 1 ? " " : ""}
           </span>
         </span>
       ))}

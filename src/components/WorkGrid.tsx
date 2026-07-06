@@ -4,24 +4,23 @@ import { projects, workSection } from "../data/content";
 import type { Project, ProjectStatus } from "../data/content";
 import SplitWords from "./SplitWords";
 
-// tinted chips with ink text — small white-on-rani text fails WCAG 4.5:1
 const chipStyle: Record<ProjectStatus, string> = {
-  "Under review": "bg-rani/10 text-ink",
-  Deployed: "bg-rani/15 text-ink",
-  "In progress": "bg-ink/5 text-ink",
-  Complete: "bg-ink/5 text-stone",
+  "Under review": "bg-butter/20 text-ink",
+  Deployed: "bg-rani/20 text-ink",
+  "In progress": "bg-ink/10 text-ink",
+  Complete: "bg-ink/10 text-stone",
 };
 
 function CardBody({ project }: { project: Project }) {
   return (
     <>
       {project.thumb && (
-        <div className="mb-5 overflow-hidden rounded-[14px] bg-paper">
+        <div className="mb-5 overflow-hidden rounded-[14px] bg-ink">
           <img
             src={project.thumb}
             alt=""
             loading="lazy"
-            className="h-40 w-full object-cover object-top"
+            className={`w-full object-cover object-top ${project.featured ? "h-56" : "h-40"}`}
           />
         </div>
       )}
@@ -57,14 +56,10 @@ export default function WorkGrid() {
       if (prefersReducedMotion()) return;
       gsap.from("[data-work-head] [data-word]", {
         yPercent: 110,
-        ease: "none",
-        stagger: 0.05,
-        scrollTrigger: {
-          trigger: "[data-work-head]",
-          start: "top 92%",
-          end: "top 55%",
-          scrub: true,
-        },
+        duration: 1.1,
+        ease: "expo.out",
+        stagger: 0.06,
+        scrollTrigger: { trigger: "[data-work-head]", start: "top 85%", once: true },
       });
       gsap.from("[data-card]", {
         ...ENTRANCE,
@@ -82,7 +77,7 @@ export default function WorkGrid() {
     <section ref={scope} id="work" aria-label="Selected work" className="px-5 pt-32 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <header data-work-head className="max-w-4xl">
-          <h2 className="font-display text-[10.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] xl:text-[8.5rem]">
+          <h2 className="font-display text-[10.5vw] font-semibold leading-[1.02] tracking-[-0.01em] xl:text-[8.5rem]">
             <SplitWords text={workSection.heading} accent={workSection.accentWord} />
           </h2>
           <p className="mt-6 text-lg text-stone">{workSection.intro}</p>
@@ -90,7 +85,7 @@ export default function WorkGrid() {
 
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
-            <li key={project.title} data-card>
+            <li key={project.title} data-card className={project.featured ? "sm:col-span-2" : ""}>
               {project.link ? (
                 <a
                   href={project.link}

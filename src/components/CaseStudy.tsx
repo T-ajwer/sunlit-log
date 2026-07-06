@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { gsap, useGSAP, prefersReducedMotion, ENTRANCE } from "../lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion, ENTRANCE, WORD_REVEAL } from "../lib/gsap";
 import { caseStudy } from "../data/content";
 import SplitWords from "./SplitWords";
 
@@ -11,13 +11,12 @@ export default function CaseStudy() {
     () => {
       if (prefersReducedMotion()) return;
 
-      // headline + lesson line: words scrubbed into place on entry (§2.4)
+      // headline + lesson line: words settle once on entry, no scrubbing
       gsap.utils.toArray<HTMLElement>("[data-split]", scope.current!).forEach((el) => {
         gsap.from(el.querySelectorAll("[data-word]"), {
-          yPercent: 110,
-          ease: "none",
+          ...WORD_REVEAL,
           stagger: 0.05,
-          scrollTrigger: { trigger: el, start: "top 92%", end: "top 55%", scrub: true },
+          scrollTrigger: { trigger: el, start: "top 85%", once: true },
         });
       });
 
@@ -27,12 +26,12 @@ export default function CaseStudy() {
         scrollTrigger: { trigger: "[data-case-body]", start: "top 78%", once: true },
       });
 
-      // chart bars grow once on entry — scaleX, not width
+      // chart bars grow once on entry (scaleX, not width)
       gsap.from("[data-bar]", {
         scaleX: 0,
         transformOrigin: "left center",
-        duration: 1,
-        ease: "power3.out",
+        duration: 1.1,
+        ease: "expo.out",
         stagger: 0.18,
         scrollTrigger: { trigger: "[data-chart]", start: "top 80%", once: true },
       });
@@ -44,7 +43,7 @@ export default function CaseStudy() {
         gsap.to(state, {
           v: end,
           duration: 1.2,
-          ease: "power2.out",
+          ease: "expo.out",
           onUpdate: () => {
             el.textContent = `${state.v.toFixed(2)}%`;
           },
@@ -52,7 +51,7 @@ export default function CaseStudy() {
         });
       });
 
-      // screenshot parallax inside its rounded mask (±20px)
+      // screenshot parallax inside its rounded mask
       gsap.fromTo(
         "[data-parallax]",
         { y: -14 },
@@ -63,7 +62,7 @@ export default function CaseStudy() {
             trigger: "[data-case-figure]",
             start: "top bottom",
             end: "bottom top",
-            scrub: true,
+            scrub: 0.6,
           },
         },
       );
@@ -72,7 +71,7 @@ export default function CaseStudy() {
   );
 
   const rows = [
-    { label: chart.beforeLabel, value: chart.before, fill: "bg-ink/20" },
+    { label: chart.beforeLabel, value: chart.before, fill: "bg-ink/25" },
     { label: chart.afterLabel, value: chart.after, fill: "bg-rani" },
   ];
 
@@ -81,15 +80,15 @@ export default function CaseStudy() {
       ref={scope}
       id={caseStudy.id}
       aria-label="Case study: the label was wrong"
-      className="px-5 pt-32 sm:px-8"
+      className="pt-32"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <p className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-stone sm:text-xs">
           {caseStudy.kicker}
         </p>
         <h2
           data-split
-          className="mt-5 max-w-[16ch] font-display text-[10.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] xl:text-[8.5rem]"
+          className="mt-5 max-w-[16ch] font-display text-[10.5vw] font-semibold leading-[1.02] tracking-[-0.01em] xl:text-[8.5rem]"
         >
           <SplitWords text={caseStudy.heading} accent="label" />
         </h2>
@@ -122,7 +121,7 @@ export default function CaseStudy() {
                         {row.value.toFixed(2)}%
                       </span>
                     </div>
-                    <div className="mt-2 h-3 rounded-pill bg-ink/5" aria-hidden="true">
+                    <div className="mt-2 h-3 rounded-pill bg-ink/10" aria-hidden="true">
                       <div
                         data-bar
                         className={`h-full rounded-pill ${row.fill}`}
@@ -137,7 +136,11 @@ export default function CaseStudy() {
               </p>
             </div>
 
-            <figure data-rise data-case-figure className="overflow-hidden rounded-card bg-ink p-3 shadow-soft">
+            <figure
+              data-rise
+              data-case-figure
+              className="overflow-hidden rounded-card bg-cloud p-3 shadow-soft"
+            >
               <div className="overflow-hidden rounded-[14px]">
                 <img
                   data-parallax
@@ -147,18 +150,21 @@ export default function CaseStudy() {
                   className="w-full scale-[1.06]"
                 />
               </div>
-              <figcaption className="px-2 pb-1 pt-3 font-mono text-[0.7rem] text-paper/70">
+              <figcaption className="px-2 pb-1 pt-3 font-mono text-[0.7rem] text-stone">
                 {caseStudy.screenshot.caption}
               </figcaption>
             </figure>
           </div>
         </div>
+      </div>
 
+      {/* the drenched moment: butter band, full bleed */}
+      <div className="mt-24 bg-butter py-16 sm:py-24">
         <p
           data-split
-          className="mt-24 max-w-[18ch] font-display text-[10vw] font-extrabold leading-[0.95] tracking-[-0.03em] xl:text-[7.5rem]"
+          className="mx-auto max-w-6xl px-5 font-display text-[10vw] font-semibold leading-[1.02] tracking-[-0.01em] text-paper sm:px-8 xl:text-[7.5rem]"
         >
-          <SplitWords text={caseStudy.lessonLine} accent="label" />
+          <SplitWords text={caseStudy.lessonLine} accent="label" accentClass="text-burgundy" />
         </p>
       </div>
     </section>

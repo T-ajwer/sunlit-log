@@ -13,7 +13,7 @@ import SplitWords from "./SplitWords";
 function BeatVisual({ beat }: { beat: StoryBeat }) {
   return (
     <figure className="flex h-full w-full flex-col justify-center rounded-card bg-cloud p-4 shadow-soft">
-      <div className="overflow-hidden rounded-[14px] bg-paper">
+      <div className="overflow-hidden rounded-[14px] bg-ink">
         <img src={beat.image.src} alt={beat.image.alt} loading="lazy" className="w-full" />
       </div>
       <figcaption className="px-1 pt-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-stone">
@@ -29,17 +29,13 @@ export default function FeatureStory() {
   useGSAP(
     () => {
       if (!prefersReducedMotion()) {
-        // section headline scrubbed into place, word by word (§2.4)
+        // section headline settles in once, word by word
         gsap.from("[data-story-head] [data-word]", {
           yPercent: 110,
-          ease: "none",
-          stagger: 0.05,
-          scrollTrigger: {
-            trigger: "[data-story-head]",
-            start: "top 92%",
-            end: "top 55%",
-            scrub: true,
-          },
+          duration: 1.1,
+          ease: "expo.out",
+          stagger: 0.06,
+          scrollTrigger: { trigger: "[data-story-head]", start: "top 85%", once: true },
         });
 
         gsap.utils.toArray<HTMLElement>("[data-beat-inner]", scope.current!).forEach((el) => {
@@ -121,7 +117,7 @@ export default function FeatureStory() {
     <section ref={scope} id="story" aria-label="How Taj works" className="px-5 pt-32 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <header data-story-head className="max-w-3xl">
-          <h2 className="font-display text-[10.5vw] font-extrabold leading-[0.95] tracking-[-0.03em] xl:text-[8.5rem]">
+          <h2 className="font-display text-[10.5vw] font-semibold leading-[1.02] tracking-[-0.01em] xl:text-[8.5rem]">
             <SplitWords text={storySection.heading} accent={storySection.accentWord} />
           </h2>
           <p className="mt-6 text-lg text-stone">{storySection.intro}</p>
@@ -146,7 +142,7 @@ export default function FeatureStory() {
                         data-nastaliq
                         dir="rtl"
                         lang="ur"
-                        className="nastaliq w-fit text-5xl font-bold text-rani sm:text-6xl"
+                        className="nastaliq w-fit text-7xl font-bold text-butter sm:text-8xl"
                       >
                         {beat.nastaliq}
                       </p>
@@ -157,7 +153,7 @@ export default function FeatureStory() {
                   )}
                   <p className="mt-4 max-w-md text-stone">{beat.body}</p>
                   {beat.chip && (
-                    <p className="mt-5 inline-block rounded-pill bg-rani/10 px-4 py-1.5 font-mono text-xs">
+                    <p className="mt-5 inline-block rounded-pill bg-burgundy px-4 py-1.5 font-mono text-xs">
                       {beat.chip}
                     </p>
                   )}

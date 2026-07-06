@@ -1,11 +1,11 @@
 import { useRef } from "react";
-import { gsap, useGSAP, prefersReducedMotion, ENTRANCE } from "../lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion, ENTRANCE, WORD_REVEAL } from "../lib/gsap";
 import { footer, links } from "../data/content";
 import { journeyDay, JOURNEY_LENGTH } from "../lib/journey";
 import SplitWords from "./SplitWords";
 
 const pill =
-  "rounded-pill border border-ink/10 bg-cloud px-5 py-2.5 font-medium text-ink shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift";
+  "rounded-pill border border-ink/15 bg-cloud px-5 py-2.5 font-medium text-ink shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift";
 
 export default function Footer() {
   const scope = useRef<HTMLElement>(null);
@@ -13,17 +13,9 @@ export default function Footer() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      // section headline scrubbed into place over the section's entry (§2.4)
       gsap.from("[data-word]", {
-        yPercent: 110,
-        ease: "none",
-        stagger: 0.06,
-        scrollTrigger: {
-          trigger: scope.current,
-          start: "top 92%",
-          end: "top 55%",
-          scrub: true,
-        },
+        ...WORD_REVEAL,
+        scrollTrigger: { trigger: scope.current, start: "top 85%", once: true },
       });
       gsap.from("[data-rise]", {
         ...ENTRANCE,
@@ -37,7 +29,7 @@ export default function Footer() {
   return (
     <footer ref={scope} className="px-5 pb-10 pt-32 sm:px-8">
       <div className="mx-auto max-w-7xl">
-        <h2 className="max-w-[14ch] font-display text-[11vw] font-extrabold leading-[0.92] tracking-[-0.03em] xl:text-[8.5rem]">
+        <h2 className="max-w-[14ch] font-display text-[11vw] font-semibold leading-[1.02] tracking-[-0.01em] xl:text-[8.5rem]">
           <SplitWords text={footer.heading} />
         </h2>
 
@@ -45,7 +37,7 @@ export default function Footer() {
           <a
             data-rise
             href={footer.cta.href}
-            className="w-fit rounded-pill bg-rani px-8 py-4 text-[1.17rem] font-bold text-white shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift"
+            className="w-fit rounded-pill bg-rani px-8 py-4 text-[1.17rem] font-bold text-paper shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift"
           >
             {footer.cta.label}
           </a>
@@ -73,7 +65,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <p className="mt-16 border-t border-ink/5 pt-6 text-center font-mono text-xs text-stone">
+        <p className="mt-16 border-t border-ink/10 pt-6 text-center font-mono text-xs text-stone">
           © 2026 Tajwer Fatima · Day {journeyDay()} of {JOURNEY_LENGTH}
         </p>
       </div>

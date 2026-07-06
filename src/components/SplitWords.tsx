@@ -8,7 +8,7 @@
 export default function SplitWords({
   text,
   accent,
-  accentClass = "text-butter",
+  accentClass = "italic text-rani",
 }: {
   text: string;
   accent?: string;

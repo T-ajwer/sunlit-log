@@ -13,7 +13,7 @@ import SplitWords from "./SplitWords";
 function BeatVisual({ beat }: { beat: StoryBeat }) {
   return (
     <figure className="flex h-full w-full flex-col justify-center rounded-card bg-cloud p-4 shadow-soft">
-      <div className="overflow-hidden rounded-[14px] bg-ink">
+      <div className="overflow-hidden rounded-[14px] bg-paper">
         <img src={beat.image.src} alt={beat.image.alt} loading="lazy" className="w-full" />
       </div>
       <figcaption className="px-1 pt-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-stone">
@@ -142,7 +142,7 @@ export default function FeatureStory() {
                         data-nastaliq
                         dir="rtl"
                         lang="ur"
-                        className="nastaliq w-fit text-7xl font-bold text-butter sm:text-8xl"
+                        className="nastaliq w-fit text-7xl font-bold text-rani sm:text-8xl"
                       >
                         {beat.nastaliq}
                       </p>
@@ -153,7 +153,7 @@ export default function FeatureStory() {
                   )}
                   <p className="mt-4 max-w-md text-stone">{beat.body}</p>
                   {beat.chip && (
-                    <p className="mt-5 inline-block rounded-pill bg-burgundy px-4 py-1.5 font-mono text-xs">
+                    <p className="mt-5 inline-block rounded-pill bg-rani/10 px-4 py-1.5 font-mono text-xs">
                       {beat.chip}
                     </p>
                   )}

@@ -175,12 +175,24 @@ export const nowRows: NowRow[] = [
 ];
 
 export const about = {
-  heading: "Designer, engineer, boxer.",
-  accentWord: "boxer",
-  body: [
-    "I'm an AI engineering student, a graphic designer, and a national-level boxer. I grew up in an agricultural family in Faisalabad, and that's the whole reason KISSAN exists.",
-    "The discipline is bigger than one domain, though. Every new project deliberately rotates into a field I haven't touched yet. Crops this season, something new the next, and a public log entry every day either way.",
+  /* staggered poster lines, McLaren-card style: left, right, left, right */
+  poster: ["At the", "heart", "of the", "field"],
+  card: {
+    club: "Sunlit Log · Field Club",
+    memberLabel: "Member",
+    member: "Tajwer Fatima",
+    numberLabel: "Member #",
+    number: "001",
+    signatureLabel: "Signature",
+    signature: "Tajwer",
+  },
+  annotations: [
+    "National-level boxer",
+    "Agricultural family · Faisalabad",
+    "A new field every project",
+    "Public log · every day",
   ],
+  line: "I grew up in an agricultural family in Faisalabad, and that's the whole reason KISSAN exists.",
   photo: { src: "/assets/taj-photo.jpg", alt: "Tajwer Fatima" },
 };
 

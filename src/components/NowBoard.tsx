@@ -66,7 +66,7 @@ export default function NowBoard() {
                 >
                   <span
                     {...(row.on ? { "data-knob-on": true } : {})}
-                    className={`absolute rounded-full bg-ink shadow-soft ${
+                    className={`absolute rounded-full bg-cloud shadow-soft ${
                       row.big
                         ? `top-1 h-8 w-8 ${row.on ? "left-[30px]" : "left-1"}`
                         : `top-1 h-5 w-5 ${row.on ? "left-[22px]" : "left-1"}`

@@ -5,17 +5,17 @@ import type { Project, ProjectStatus } from "../data/content";
 import SplitWords from "./SplitWords";
 
 const chipStyle: Record<ProjectStatus, string> = {
-  "Under review": "bg-butter/20 text-ink",
-  Deployed: "bg-rani/20 text-ink",
-  "In progress": "bg-ink/10 text-ink",
-  Complete: "bg-ink/10 text-stone",
+  "Under review": "bg-butter/40 text-ink",
+  Deployed: "bg-rani text-cloud",
+  "In progress": "bg-ink/5 text-ink",
+  Complete: "bg-ink/5 text-stone",
 };
 
 function CardBody({ project }: { project: Project }) {
   return (
     <>
       {project.thumb && (
-        <div className="mb-5 overflow-hidden rounded-[14px] bg-ink">
+        <div className="mb-5 overflow-hidden rounded-[14px] bg-paper">
           <img
             src={project.thumb}
             alt=""

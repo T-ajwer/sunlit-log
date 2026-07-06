@@ -71,7 +71,7 @@ export default function CaseStudy() {
   );
 
   const rows = [
-    { label: chart.beforeLabel, value: chart.before, fill: "bg-ink/25" },
+    { label: chart.beforeLabel, value: chart.before, fill: "bg-ink/20" },
     { label: chart.afterLabel, value: chart.after, fill: "bg-rani" },
   ];
 
@@ -158,13 +158,13 @@ export default function CaseStudy() {
         </div>
       </div>
 
-      {/* the drenched moment: butter band, full bleed */}
+      {/* the drenched moment: warm tan band, full bleed */}
       <div className="mt-24 bg-butter py-16 sm:py-24">
         <p
           data-split
-          className="mx-auto max-w-6xl px-5 font-display text-[10vw] font-semibold leading-[1.02] tracking-[-0.01em] text-paper sm:px-8 xl:text-[7.5rem]"
+          className="mx-auto max-w-6xl px-5 font-display text-[10vw] font-semibold leading-[1.02] tracking-[-0.01em] text-ink sm:px-8 xl:text-[7.5rem]"
         >
-          <SplitWords text={caseStudy.lessonLine} accent="label" accentClass="text-burgundy" />
+          <SplitWords text={caseStudy.lessonLine} accent="label" />
         </p>
       </div>
     </section>

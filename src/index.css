@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
 /*
-  SUNLIT LOG tokens, "portrait" theme (matched to Taj's pixel-art
-  illustration: near-black hijab, raspberry shirt, warm tan skin).
+  SUNLIT LOG tokens, "gallery stone" theme (Taj's pick, Jul 6 2026):
+  stone-grey gallery wall, porcelain cards, near-black ink, deep burgundy
+  as the single interactive accent, warm tan for the drenched moments,
+  raspberry reserved for portrait-echo details (member card photo patch).
   Roles: paper = page bg · cloud = card surface · ink = primary text ·
-  stone = secondary text · rani = interactive accent (raspberry) ·
-  butter = display accent (warm tan) · burgundy = wash/chip accent.
+  stone = secondary text · rani = accent (burgundy) · butter = tan wash ·
+  burgundy = raspberry echo.
 */
 @theme {
-  --color-paper: #131013;
-  --color-cloud: #1e181c;
-  --color-ink: #f2e9e0;
-  --color-stone: #ab9ca4;
-  --color-rani: #c22b5c;
-  --color-butter: #e6b792;
-  --color-burgundy: #6e1b38;
+  --color-paper: #e9e8e6;
+  --color-cloud: #f7f6f4;
+  --color-ink: #1a171b;
+  --color-stone: #666267;
+  --color-rani: #6e1b38;
+  --color-butter: #d9b48c;
+  --color-burgundy: #b02652;
 
   --font-display: "Melodrama", "Switzer", serif;
   --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif;
@@ -24,8 +26,8 @@
   --radius-card: 24px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 10px 34px rgba(8, 5, 8, 0.5);
-  --shadow-lift: 0 18px 50px rgba(8, 5, 8, 0.66);
+  --shadow-soft: 0 8px 30px rgba(26, 23, 27, 0.08);
+  --shadow-lift: 0 14px 40px rgba(26, 23, 27, 0.14);
 }
 
 /* Spec-named aliases */
@@ -55,36 +57,13 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-rani) 30%, transparent);
-  color: var(--color-paper);
+  background: color-mix(in srgb, var(--color-rani) 22%, transparent);
 }
 
 /* Nastaliq needs extra breathing room */
 .nastaliq {
   font-family: var(--font-nastaliq);
   line-height: 2.1;
-}
-
-/* The one playful element: sticker wiggles on hover only */
-@keyframes sticker-wiggle {
-  0%,
-  100% {
-    transform: rotate(-8deg);
-  }
-  25% {
-    transform: rotate(-2deg);
-  }
-  55% {
-    transform: rotate(-12deg);
-  }
-  80% {
-    transform: rotate(-6deg);
-  }
-}
-
-.sticker:hover svg,
-.sticker:focus-visible svg {
-  animation: sticker-wiggle 0.6s ease-in-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,8 +1,10 @@
-# PRODUCT.md — SUNLIT LOG
+# PRODUCT.md — GROUND TRUTH
 
-**What:** Single-page portfolio for Tajwer Fatima — AI engineering student, graphic
-designer, national-level boxer. The site is her public "field log": measured, honest
-AI work, shown daily (day counter runs 1–681 from 2026-01-25).
+**What:** Single-page cinematic portfolio for Tajwer Fatima — AI engineering student,
+graphic designer, national-level boxer. Positioned as "Ground Truth": ML under
+scarcity, in the domains she personally owns the ground truth of (the farm, the
+language, the ring). Build-in-public counter shows her logged study-day count
+(currently Day 32 of 681; edited by hand, not computed from a date).
 
 **Audience:** graduate admissions reviewers, researchers, freelance clients arriving
 from LinkedIn.

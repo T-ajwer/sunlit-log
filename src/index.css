@@ -1,71 +1,147 @@
 @import "tailwindcss";
 
 /*
-  SUNLIT LOG tokens, "gallery stone" theme (Taj's pick, Jul 6 2026):
-  stone-grey gallery wall, porcelain cards, near-black ink, deep burgundy
-  as the single interactive accent, warm tan for the drenched moments,
-  raspberry reserved for portrait-echo details (member card photo patch).
-  Roles: paper = page bg · cloud = card surface · ink = primary text ·
-  stone = secondary text · rani = accent (burgundy) · butter = tan wash ·
-  burgundy = raspberry echo.
+  GROUND TRUTH tokens (CLAUDE.md §ART DIRECTION).
+  Warm near-black base so saturated chroma glows like painted chrome.
+  Chroma is spent 2-3 colors per chapter, never all at once:
+    farm     -> emerald / gold / crimson (the green->yellow->red diagnostic)
+    language -> cobalt / chrome / ink
+    ring     -> crimson / gold / chrome
+  Roles: bg = page · surface/surface2 = raised layers · ink = primary text ·
+  muted = secondary text (>=6:1 on bg) · line = hairlines · chrome = metallic
+  accents. Magenta is retired as a brand hero (brief §ART DIRECTION).
 */
 @theme {
-  --color-paper: #e9e8e6;
-  --color-cloud: #f7f6f4;
-  --color-ink: #1a171b;
-  --color-stone: #666267;
-  --color-rani: #6e1b38;
-  --color-butter: #d9b48c;
-  --color-burgundy: #b02652;
+  --color-bg: #0b0a08;
+  --color-surface: #14110c;
+  --color-surface2: #1d1913;
+  --color-ink: #f4f1ea;
+  --color-muted: #a7a093;
+  --color-line: #2a251d;
 
-  --font-display: "Melodrama", "Switzer", serif;
+  --color-chrome: #c7cbd1;
+  --color-cobalt: #1e5bff;
+  --color-emerald: #0fb07a;
+  --color-gold: #e8b23a;
+  --color-crimson: #e0233a;
+  --color-turquoise: #16c7c0;
+
+  --font-display: "Clash Display", "Switzer", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-nastaliq: "Noto Nastaliq Urdu", serif;
 
-  --radius-card: 24px;
+  --radius-card: 16px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 8px 30px rgba(26, 23, 27, 0.08);
-  --shadow-lift: 0 14px 40px rgba(26, 23, 27, 0.14);
+  /* Semantic z-scale (Tailwind namespace -> z-sticky, z-nav ... utilities). */
+  --z-index-sticky: 20;
+  --z-index-nav: 30;
+  --z-index-overlay: 40;
+  --z-index-cursor: 60;
+  --z-index-preloader: 80;
 }
 
-/* Spec-named aliases */
+/* Spec-named aliases so component code can read raw values when needed. */
 :root {
-  --paper: var(--color-paper);
-  --cloud: var(--color-cloud);
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
   --ink: var(--color-ink);
-  --stone: var(--color-stone);
-  --rani: var(--color-rani);
-  --butter: var(--color-butter);
-  --burgundy: var(--color-burgundy);
+  --muted: var(--color-muted);
+  --chrome: var(--color-chrome);
+  --cobalt: var(--color-cobalt);
+  --emerald: var(--color-emerald);
+  --gold: var(--color-gold);
+  --crimson: var(--color-crimson);
+  --turquoise: var(--color-turquoise);
+}
+
+html {
+  background: var(--color-bg);
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  /* Light type on dark reads lighter; give it more air (brand.md §Typography). */
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01";
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-rani);
-  outline-offset: 3px;
+/* Tabular figures for the clock, counters and metrics: the instrument-panel read. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
-::selection {
-  background: color-mix(in srgb, var(--color-rani) 22%, transparent);
+.font-display {
+  font-family: var(--font-display);
+  /* Display floor per impeccable: never tighter than -0.04em. */
+  letter-spacing: -0.02em;
 }
 
-/* Nastaliq needs extra breathing room */
+/* Nastaliq needs vertical breathing room; کسان is the only place it renders. */
 .nastaliq {
   font-family: var(--font-nastaliq);
   line-height: 2.1;
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-turquoise);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-gold) 30%, transparent);
+  color: var(--color-ink);
+}
+
+/*
+  Metallic chrome ornament (truck-art richness, CLAUDE.md §ART DIRECTION).
+  Ornament only: rules, frames, dividers. Never applied to readable body text
+  or the hero headline, which stay solid for contrast + a fast, crisp LCP.
+*/
+.metallic {
+  background: linear-gradient(
+    180deg,
+    #eef1f4 0%,
+    #c7cbd1 42%,
+    #868c93 58%,
+    #d5d9de 100%
+  );
+}
+
+/* Custom cursor hides the native pointer only while the JS cursor is active. */
+.has-custom-cursor,
+.has-custom-cursor *:not(input):not(textarea):not(select) {
+  cursor: none;
+}
+
+/* Mobile menu entrance (replaces a JS animation lib on the critical path). The
+   reduced-motion block above collapses the duration to near-zero automatically. */
+@keyframes gt-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.menu-in {
+  animation: gt-menu-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/*
+  Reduced motion is a first-class path (CLAUDE.md §ACCESSIBILITY): fades and
+  instant states instead of parallax. Lenis + all GSAP scenes are gated on this
+  in JS; this block neutralizes any residual CSS animation/transition.
+*/
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -76,5 +152,6 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

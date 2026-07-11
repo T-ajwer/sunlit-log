@@ -134,7 +134,9 @@ export default function Ground({
       id={data.id}
       ref={root}
       aria-labelledby={headingId}
-      className="relative min-h-screen overflow-hidden border-t border-line"
+      // bg-bg is load-bearing: the Farm slides up OVER the pinned hero (M2), so
+      // Ground sections must be opaque or the hero would show through.
+      className="relative min-h-screen overflow-hidden border-t border-line bg-bg"
     >
       <span
         data-g-bg

@@ -10,7 +10,7 @@ import EasterEgg from "./components/chrome/EasterEgg";
 import Nav from "./components/chrome/Nav";
 import Hero from "./components/Hero";
 import Grounds from "./components/grounds";
-import Work from "./components/sections/Work";
+import Archive from "./components/sections/Archive";
 import BuildInPublic from "./components/sections/BuildInPublic";
 import About from "./components/sections/About";
 
@@ -81,7 +81,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Grounds />
-        <Work />
+        <Archive />
         <BuildInPublic />
         <About />
       </main>

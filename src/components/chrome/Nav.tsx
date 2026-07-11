@@ -21,8 +21,13 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
+    // Exclusion blend (ACT2-MOTION.md §3.5): the white chrome stays legible over
+    // the dark base AND flips to ink over the Archive's cream panel, with zero
+    // conditional styling. The mobile menu is a SIBLING of the blended bar: a
+    // child cannot opt out of a parent's blend (the subtree flattens first), so
+    // the solid-surface overlay must live outside it.
     <header className="fixed inset-x-0 top-0 z-nav">
-      <div className="flex items-center justify-between px-6 py-4 md:px-12">
+      <div className="flex items-center justify-between px-6 py-4 mix-blend-exclusion md:px-12">
         <a
           href="#top"
           data-magnetic

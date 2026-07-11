@@ -26,6 +26,12 @@
   --color-crimson: #e0233a;
   --color-turquoise: #16c7c0;
 
+  /* The Archive's paper (ACT2-MOTION.md §4.1, Taj picked cream): the site's one
+     drenched light chapter. Also the member-card photo/barcode backing. */
+  --color-cream: #ece6da;
+  --color-charcoal: #1a171b;
+  --color-charcoal-soft: #55504a;
+
   --font-display: "Clash Display", "Switzer", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif;
   --font-nastaliq: "Noto Nastaliq Urdu", serif;
@@ -119,6 +125,17 @@ body {
 .has-custom-cursor,
 .has-custom-cursor *:not(input):not(textarea):not(select) {
   cursor: none;
+}
+
+/* Archive takeover cells scale per frame while the section is pinned; promote
+   them to their own layers, and release the hint when motion is off. */
+.arc-cell {
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc-cell {
+    will-change: auto;
+  }
 }
 
 /* Mobile menu entrance (replaces a JS animation lib on the critical path). The

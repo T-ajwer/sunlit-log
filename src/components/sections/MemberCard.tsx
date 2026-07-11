@@ -24,7 +24,7 @@ function Barcode() {
     <div
       aria-hidden="true"
       className="flex h-9 items-stretch overflow-hidden rounded-[3px] px-2"
-      style={{ background: "#ece6da" }}
+      style={{ background: "var(--color-cream)" }}
     >
       {BARS.map((w, i) => (
         <span
@@ -32,7 +32,7 @@ function Barcode() {
           className="shrink-0"
           style={{
             width: `${w}px`,
-            background: i % 2 === 0 ? "#1a171b" : "transparent",
+            background: i % 2 === 0 ? "var(--color-charcoal)" : "transparent",
           }}
         />
       ))}
@@ -87,7 +87,7 @@ export default function MemberCard() {
 
           <div
             className="w-[80px] shrink-0 overflow-hidden rounded-lg border border-line"
-            style={{ background: "#ece6da" }}
+            style={{ background: "var(--color-cream)" }}
           >
             <div className="aspect-[3/4] w-full">
               <img

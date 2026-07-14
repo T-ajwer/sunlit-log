@@ -2,7 +2,8 @@
 
 > Status: APPROVED by Taj 2026-07-10. Answers: Q1 B (cream), Q2 skip,
 > Q3 yes, Q4 #log, Q5 pin after Act II, Q6 park.
-> M1 BUILT + verified (awaiting Taj's gate review). M2, M3 pending.
+> M1 BUILT + verified. M2 BUILT + verified (awaiting Taj's gate review).
+> M3 (polish + deploy + LinkedIn pin) pending.
 > Scope: rework the Hero and the Selected Work section using two reference
 > components Taj supplied (a "prmpt" scroll-takeover archive page and a
 > "TOONHUB" figurine carousel). CLAUDE.md remains the locked brief; this file

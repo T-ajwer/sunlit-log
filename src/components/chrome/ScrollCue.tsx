@@ -29,7 +29,9 @@ export default function ScrollCue() {
     <a
       ref={root}
       href="#farm"
-      className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-muted transition-colors hover:text-ink"
+      // Chrome, not muted: this label sits in the field gradient's brightest
+      // corner, where muted dips below AA for small text.
+      className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-chrome transition-colors hover:text-ink"
     >
       <span
         aria-hidden="true"

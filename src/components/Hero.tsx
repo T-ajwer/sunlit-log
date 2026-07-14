@@ -241,7 +241,7 @@ function Hero() {
           className="flex items-end justify-between gap-6 border-t border-line pt-6"
         >
           <ScrollCue />
-          <p className="text-xs uppercase tracking-[0.3em] text-muted">
+          <p className="text-xs uppercase tracking-[0.3em] text-chrome">
             The farm &middot; the language &middot; the ring
           </p>
         </div>

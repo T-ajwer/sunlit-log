@@ -201,6 +201,13 @@ export default function Archive() {
             // The in-flow footer band is replaced by the overlay outro here.
             if (band.current) gsap.set(band.current, { display: "none" });
 
+            // Positioning first, transform second, with a forced reflow between:
+            // if GSAP converts a percent transform while the panel still has its
+            // in-flow height (the whole grid), the percent bakes to a huge pixel
+            // offset that a later invalidateOnRefresh re-imports as permanent
+            // `y`, parking the panel below the viewport (the "empty archive"
+            // bug). So the panel NEVER uses yPercent: pixel y only, with
+            // function-based values that refresh cleanly.
             gsap.set(pan, {
               position: "fixed",
               top: 0,
@@ -209,9 +216,10 @@ export default function Archive() {
               height: "100%",
               zIndex: 20,
               overflow: "hidden",
-              yPercent: 100,
               visibility: "hidden",
             });
+            void pan.offsetHeight;
+            gsap.set(pan, { y: window.innerHeight });
             gsap.set(cellEls, { scale: 0 });
 
             // quickSetter cannot write the compound "scale" (it silently no-ops);
@@ -236,7 +244,7 @@ export default function Archive() {
             };
 
             const scaler = () => {
-              const panelY = (Number(gsap.getProperty(pan, "yPercent")) / 100) * vh;
+              const panelY = Number(gsap.getProperty(pan, "y"));
               const wrapY = Number(gsap.getProperty(wr, "y"));
               for (let i = 0; i < measured.length; i++) {
                 const top = measured[i].top + wrapY + panelY;
@@ -267,7 +275,12 @@ export default function Archive() {
                   gsap.set(pan, { visibility: self.isActive ? "visible" : "hidden" }),
               },
             });
-            tl.fromTo(pan, { yPercent: 100 }, { yPercent: 0, duration: vh }, 0);
+            tl.fromTo(
+              pan,
+              { y: () => window.innerHeight },
+              { y: 0, duration: vh },
+              0,
+            );
             tl.to(
               wr,
               { y: () => -(wr.scrollHeight - window.innerHeight), duration: inner },
@@ -287,7 +300,7 @@ export default function Archive() {
                 vh + inner * 0.85,
               );
             }
-            tl.to(pan, { yPercent: -100, duration: vh }, vh + inner);
+            tl.to(pan, { y: () => -window.innerHeight, duration: vh }, vh + inner);
 
             // Handle load/refresh landing mid-section (scroll restoration).
             gsap.set(pan, {
@@ -327,11 +340,11 @@ export default function Archive() {
       <div ref={panel} className="bg-cream text-charcoal">
         <div
           ref={wrap}
-          className="relative w-full px-6 pb-[20vh] md:px-12"
-          style={{ paddingTop: "min(400px, 40vh)" }}
+          className="relative w-full px-6 pb-[16vh] md:px-12"
+          style={{ paddingTop: "min(160px, 18vh)" }}
         >
           <div className="mx-auto w-full max-w-6xl">
-            <header className="mb-14 md:mb-20">
+            <header className="mb-10 md:mb-12">
               <div className="flex items-baseline gap-4 text-sm uppercase tracking-[0.3em] text-charcoal-soft">
                 <span className="tnum font-display">04</span>
                 <span>Selected Work</span>

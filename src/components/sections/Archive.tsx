@@ -8,6 +8,7 @@ import {
 } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "../../lib/gsap";
 import { STUDY_DAY, JOURNEY_LENGTH } from "../../lib/journey";
+import { trailColor, type RGB } from "../../lib/paint";
 import {
   projects,
   workSection,
@@ -176,6 +177,7 @@ export default function Archive() {
   const outro = useRef<HTMLDivElement>(null);
   const cta = useRef<HTMLAnchorElement>(null);
   const band = useRef<HTMLDivElement>(null);
+  const paint = useRef<HTMLCanvasElement>(null);
   const cols = useCols();
 
   const cells = useMemo(() => buildLayout(projects.length, cols), [cols]);
@@ -308,9 +310,78 @@ export default function Archive() {
             });
             scaler();
 
+            // Dripping paint (Taj: the hero's painting, but the paint drips).
+            // Pointer strokes over the cream panel spawn drops that fall and
+            // dissolve; the cream veil fades old paint each frame. Takeover
+            // only: the mobile flow section is too tall to canvas cheaply.
+            const cv = paint.current;
+            const c2 = cv?.getContext("2d");
+            let dripCleanup: (() => void) | undefined;
+            if (cv && c2) {
+              gsap.set(cv, { display: "block" });
+              const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+              const prime = () => {
+                cv.width = window.innerWidth * dpr;
+                cv.height = window.innerHeight * dpr;
+                c2.fillStyle = "rgb(236,230,218)";
+                c2.fillRect(0, 0, cv.width, cv.height);
+              };
+              prime();
+
+              interface Drop {
+                x: number;
+                y: number;
+                vy: number;
+                c: RGB;
+                life: number;
+              }
+              let drops: Drop[] = [];
+              const spawn = (e: PointerEvent) => {
+                drops.push({
+                  x: e.clientX * dpr,
+                  y: e.clientY * dpr,
+                  vy: (0.4 + Math.random() * 0.5) * dpr,
+                  c: trailColor(e.clientX / window.innerWidth),
+                  life: 110,
+                });
+                if (drops.length > 160) drops = drops.slice(-160);
+              };
+
+              const dripTick = () => {
+                c2.fillStyle = "rgba(236,230,218,0.045)";
+                c2.fillRect(0, 0, cv.width, cv.height);
+                for (const d of drops) {
+                  d.y += d.vy;
+                  d.vy += 0.05 * dpr;
+                  d.life--;
+                  const r = Math.max(2.5, 15 * (d.life / 110)) * dpr * 2.1;
+                  const grad = c2.createRadialGradient(d.x, d.y, 0, d.x, d.y, r);
+                  grad.addColorStop(0, `rgba(${d.c[0]},${d.c[1]},${d.c[2]},0.55)`);
+                  grad.addColorStop(1, `rgba(${d.c[0]},${d.c[1]},${d.c[2]},0)`);
+                  c2.fillStyle = grad;
+                  c2.beginPath();
+                  c2.arc(d.x, d.y, r, 0, Math.PI * 2);
+                  c2.fill();
+                }
+                drops = drops.filter((d) => d.life > 0 && d.y < cv.height + 60);
+              };
+
+              gsap.ticker.add(dripTick);
+              pan.addEventListener("pointermove", spawn, { passive: true });
+              pan.addEventListener("pointerdown", spawn, { passive: true });
+              window.addEventListener("resize", prime);
+              dripCleanup = () => {
+                gsap.ticker.remove(dripTick);
+                pan.removeEventListener("pointermove", spawn);
+                pan.removeEventListener("pointerdown", spawn);
+                window.removeEventListener("resize", prime);
+              };
+            }
+
             ScrollTrigger.addEventListener("refreshInit", measure);
             return () => {
               ScrollTrigger.removeEventListener("refreshInit", measure);
+              dripCleanup?.();
               section.style.height = "";
             };
           }
@@ -338,9 +409,15 @@ export default function Archive() {
   return (
     <section id="work" ref={root} aria-labelledby="work-title" className="relative">
       <div ref={panel} className="bg-cream text-charcoal">
+        {/* Drip-paint layer: sized and shown only during the desktop takeover. */}
+        <canvas
+          ref={paint}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full"
+        />
         <div
           ref={wrap}
-          className="relative w-full px-6 pb-[16vh] md:px-12"
+          className="relative z-[1] w-full px-6 pb-[16vh] md:px-12"
           style={{ paddingTop: "min(160px, 18vh)" }}
         >
           <div className="mx-auto w-full max-w-6xl">
@@ -408,7 +485,7 @@ export default function Archive() {
             upward revealing Build in Public. */}
         <div
           ref={outro}
-          className="pointer-events-none invisible absolute inset-x-0 bottom-0 hidden items-end justify-between gap-6 px-6 pb-10 pt-28 opacity-0 md:flex md:px-12"
+          className="pointer-events-none invisible absolute inset-x-0 bottom-0 z-[2] hidden items-end justify-between gap-6 px-6 pb-10 pt-28 opacity-0 md:flex md:px-12"
           style={{
             background:
               "linear-gradient(to top, var(--color-cream) 55%, transparent)",

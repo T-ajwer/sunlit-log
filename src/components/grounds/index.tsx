@@ -36,6 +36,15 @@ const language: GroundData = {
     label: "Open the live sentiment demo",
     href: "https://huggingface.co/spaces/Tajwer/roman_urdu_sentiment",
   },
+  // Taj's kissan-world invitation (her copy, "WOLRD" typo normalized). Typed
+  // like a terminal as the scene scrubs in; clicking/tapping it feeds the same
+  // keydown sequence the easter egg listens for, so phones can enter too.
+  overture: 'HOLA! MI AMORES! TYPE "KISSAN" TO ENTER KISSAN WORLD!!!',
+  overtureAction: () => {
+    for (const key of "kissan") {
+      window.dispatchEvent(new KeyboardEvent("keydown", { key }));
+    }
+  },
 };
 
 const ring: GroundData = {

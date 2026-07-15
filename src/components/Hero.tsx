@@ -8,6 +8,7 @@ import {
   DUR,
 } from "../lib/gsap";
 import { onIntroDone } from "../lib/intro";
+import { trailColor } from "../lib/paint";
 import Clock from "./chrome/Clock";
 import ScrollCue from "./chrome/ScrollCue";
 
@@ -27,25 +28,6 @@ import ScrollCue from "./chrome/ScrollCue";
 */
 
 const STEEL: [number, number, number] = [215, 218, 223];
-// farm -> ring axis: emerald through gold to crimson
-const TRAIL_STOPS: [number, number, number][] = [
-  [15, 176, 122],
-  [232, 178, 58],
-  [224, 35, 58],
-];
-
-function trailColor(t: number): [number, number, number] {
-  const clamped = Math.min(1, Math.max(0, t));
-  const seg = clamped < 0.5 ? 0 : 1;
-  const local = (clamped - seg * 0.5) / 0.5;
-  const a = TRAIL_STOPS[seg];
-  const b = TRAIL_STOPS[seg + 1];
-  return [
-    Math.round(a[0] + (b[0] - a[0]) * local),
-    Math.round(a[1] + (b[1] - a[1]) * local),
-    Math.round(a[2] + (b[2] - a[2]) * local),
-  ];
-}
 
 function Hero() {
   const root = useRef<HTMLElement>(null);

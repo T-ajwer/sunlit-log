@@ -142,6 +142,27 @@ body {
   }
 }
 
+/* Terminal voice for the typed overture (Ground II's kissan invitation).
+   System mono stack: robotic without shipping a fourth font family. */
+.mono-robo {
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, Menlo,
+    monospace;
+}
+
+@keyframes gt-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.caret-blink {
+  animation: gt-caret 1s steps(1) infinite;
+}
+
 /* Mobile menu entrance (replaces a JS animation lib on the critical path). The
    reduced-motion block above collapses the duration to near-zero automatically. */
 @keyframes gt-menu-in {

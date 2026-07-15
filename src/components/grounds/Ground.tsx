@@ -26,6 +26,10 @@ export interface GroundData {
   /** primary chroma for this chapter, as a CSS color value */
   accent: string;
   link?: { label: string; href: string };
+  /** typed terminal line at the top of the scene (Language's kissan invite) */
+  overture?: string;
+  /** fired when the overture line is clicked/tapped (keyboard-free entry) */
+  overtureAction?: () => void;
 }
 
 function Statement({
@@ -102,19 +106,36 @@ export default function Ground({
 
             // Kinetic Nastaliq: if this Ground carries a [data-g-write] wordmark
             // (کسان on Language), assemble it right-to-left across the scrub.
+            // Typed overture (robotic terminal line) leads the scene: characters
+            // appear with the scrub, then the کسان write follows.
+            const chars = gsap.utils.toArray<HTMLElement>("[data-g-ch]");
+            if (chars.length) {
+              gsap.set(chars, { opacity: 0 });
+              tl.to(
+                chars,
+                {
+                  opacity: 1,
+                  duration: 0.02,
+                  ease: "none",
+                  stagger: 0.5 / chars.length,
+                },
+                0.05,
+              );
+            }
+
             const write = gsap.utils.toArray<HTMLElement>("[data-g-write]");
             if (write.length) {
-              // Assemble کسان early in the scrub so it is whole (never half-cut)
-              // for most of the pinned read, then holds complete.
+              // Assemble کسان after the overture finishes typing, completing
+              // early enough to stay whole for most of the pinned read.
               tl.fromTo(
                 write,
                 { "--kw": "100%" },
                 { "--kw": "0%", ease: "none", duration: 0.6 },
-                0.1,
+                chars.length ? 0.6 : 0.1,
               );
             }
           } else if (conditions.mobile) {
-            gsap.from("[data-g-num], [data-g-line], [data-reveal]", {
+            gsap.from("[data-g-num], [data-g-line], [data-reveal], [data-g-overt]", {
               y: 30,
               opacity: 0,
               duration: DUR.reveal,
@@ -146,7 +167,32 @@ export default function Ground({
         {data.index}
       </span>
 
-      <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center gap-12 px-6 py-28 md:px-12 lg:flex-row lg:items-center lg:gap-16">
+      <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-6 py-28 md:px-12">
+        {data.overture && (
+          <button
+            type="button"
+            onClick={data.overtureAction}
+            aria-label={data.overture}
+            data-g-overt
+            data-magnetic
+            className="mono-robo mb-12 block w-full cursor-pointer text-left text-base font-bold uppercase leading-relaxed tracking-[0.16em] text-ink md:text-2xl"
+          >
+            {data.overture.split("").map((ch, i) => (
+              <span key={i} aria-hidden="true" data-g-ch className="whitespace-pre">
+                {ch}
+              </span>
+            ))}
+            <span
+              aria-hidden="true"
+              className="caret-blink ml-1 inline-block"
+              style={{ color: data.accent }}
+            >
+              &#9612;
+            </span>
+          </button>
+        )}
+
+        <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-16">
         <div className="lg:w-[46%]">
           <div
             data-reveal
@@ -214,6 +260,7 @@ export default function Ground({
           <div data-reveal className="mt-10">
             {visual}
           </div>
+        </div>
         </div>
       </div>
     </section>

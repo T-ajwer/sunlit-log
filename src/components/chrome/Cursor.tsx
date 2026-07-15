@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "../../lib/gsap";
 
 /*
@@ -13,6 +13,13 @@ const INTERACTIVE = "a, button, [data-magnetic]";
 export default function Cursor() {
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
+  // Touch devices must not mount the cursor AT ALL: rendering the divs while
+  // skipping only the listeners leaves a dead dot+ring parked at 0,0 (the
+  // "static cursor in the corner" bug on phones).
+  const [active] = useState(
+    () =>
+      window.matchMedia("(pointer: fine)").matches && !prefersReducedMotion(),
+  );
 
   useGSAP(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
@@ -52,6 +59,8 @@ export default function Cursor() {
       document.documentElement.classList.remove("has-custom-cursor");
     };
   }, []);
+
+  if (!active) return null;
 
   return (
     <div aria-hidden="true">

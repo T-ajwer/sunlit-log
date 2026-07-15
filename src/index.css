@@ -32,6 +32,10 @@
   --color-charcoal: #1a171b;
   --color-charcoal-soft: #55504a;
 
+  /* Hero steel (Taj, Jul 10): the unpainted truck panel the visitor paints.
+     Cool light grey, distinct from the warm cream archive. */
+  --color-steel: #d7dadf;
+
   --font-display: "Clash Display", "Switzer", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif;
   --font-nastaliq: "Noto Nastaliq Urdu", serif;

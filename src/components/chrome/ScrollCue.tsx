@@ -4,7 +4,8 @@ import { gsap, useGSAP, prefersReducedMotion } from "../../lib/gsap";
 /*
   Hero scroll cue. A single line travels down its track on a soft loop. The loop
   is the only ambient motion on the page; under prefers-reduced-motion it holds
-  still and the label alone carries the affordance.
+  still and the label alone carries the affordance. Charcoal ink: it sits on the
+  hero's light steel panel.
 */
 
 export default function ScrollCue() {
@@ -29,17 +30,15 @@ export default function ScrollCue() {
     <a
       ref={root}
       href="#farm"
-      // Chrome, not muted: this label sits in the field gradient's brightest
-      // corner, where muted dips below AA for small text.
-      className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-chrome transition-colors hover:text-ink"
+      className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-charcoal-soft transition-colors hover:text-charcoal"
     >
       <span
         aria-hidden="true"
-        className="relative block h-8 w-[1px] overflow-hidden bg-line"
+        className="relative block h-8 w-[1px] overflow-hidden bg-charcoal/20"
       >
         <span
           data-cue-line
-          className="absolute inset-x-0 top-0 block h-3 bg-chrome"
+          className="absolute inset-x-0 top-0 block h-3 bg-charcoal"
         />
       </span>
       Scroll

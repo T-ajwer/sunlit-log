@@ -26,8 +26,11 @@ export default function Clock() {
   }, []);
 
   return (
-    <div className="flex flex-col items-start gap-1 text-muted">
-      <time className="tnum font-display text-2xl leading-none text-ink">{time}</time>
+    // Charcoal on the hero's light steel panel (this clock only renders there).
+    <div className="flex flex-col items-start gap-1 text-charcoal-soft">
+      <time className="tnum font-display text-2xl leading-none text-charcoal">
+        {time}
+      </time>
       <span className="text-xs uppercase tracking-[0.25em]">
         Faisalabad · PKT · UTC+5
       </span>

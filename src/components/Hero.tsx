@@ -12,44 +12,51 @@ import Clock from "./chrome/Clock";
 import ScrollCue from "./chrome/ScrollCue";
 
 /*
-  Hero v2 (ACT2-MOTION.md §3, Taj approved Q3).
+  Hero v3 (Taj, Jul 10): the unpainted truck panel. The hero is light steel with
+  NO color until the visitor moves: cursor movement (or a finger drag on touch)
+  paints a fading chroma trail behind it on a 2D canvas, emerald on the farm
+  side blending through gold to crimson on the ring side. Each frame washes a
+  translucent steel veil over the canvas so the paint dissolves like a trail.
+  Reduced motion: no canvas, calm plain steel. Content ink is charcoal on the
+  light panel; the exclusion nav and difference cursor flip automatically.
 
-  Reveal: kinetic SplitText headline, built synchronously (no autoSplit; the two
-  lines are forced by block spans) and played on the preloader's intro event,
-  never via a re-rendering prop: the component is memoized so App state changes
-  cannot re-reconcile the split DOM. Every tween is a from(), so content is
-  fully present if JS never runs.
-
-  Pin + slide-over (§3.2): on desktop the hero pins with pinSpacing:false for
-  100vh while Ground I slides up over it (the Grounds are opaque bg-bg); the
-  content dims/recedes on the same scrub. Mobile and reduced-motion keep the
-  normal flow.
-
-  Cursor-reactive field (§3.3, WOW #3): the field gradient is two oversized
-  layers (160%, edges never exposed at a +-6% lean) that translate toward the
-  cursor via quickTo, with a crimson-biased layer crossfading in as the cursor
-  moves right (farm -> ring axis) and emerald leading on the left. Fine
-  pointers only; touch and reduced-motion get the static field.
+  Reveal: kinetic SplitText headline played on the preloader's intro event,
+  never via a re-rendering prop (component memoized; SplitText DOM must not be
+  re-reconciled). Pin + slide-over (desktop): the hero pins for 100vh while
+  Ground I slides up over it and the content recedes.
 */
 
-const FIELD_A =
-  "radial-gradient(130% 115% at 8% 100%, color-mix(in srgb, var(--color-emerald) 34%, transparent) 0%, color-mix(in srgb, var(--color-gold) 26%, transparent) 28%, color-mix(in srgb, var(--color-crimson) 20%, transparent) 50%, color-mix(in srgb, var(--color-cobalt) 12%, transparent) 66%, transparent 80%)";
+const STEEL: [number, number, number] = [215, 218, 223];
+// farm -> ring axis: emerald through gold to crimson
+const TRAIL_STOPS: [number, number, number][] = [
+  [15, 176, 122],
+  [232, 178, 58],
+  [224, 35, 58],
+];
 
-const FIELD_B =
-  "radial-gradient(130% 115% at 92% 100%, color-mix(in srgb, var(--color-crimson) 34%, transparent) 0%, color-mix(in srgb, var(--color-gold) 24%, transparent) 30%, color-mix(in srgb, var(--color-cobalt) 14%, transparent) 55%, transparent 78%)";
+function trailColor(t: number): [number, number, number] {
+  const clamped = Math.min(1, Math.max(0, t));
+  const seg = clamped < 0.5 ? 0 : 1;
+  const local = (clamped - seg * 0.5) / 0.5;
+  const a = TRAIL_STOPS[seg];
+  const b = TRAIL_STOPS[seg + 1];
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * local),
+    Math.round(a[1] + (b[1] - a[1]) * local),
+    Math.round(a[2] + (b[2] - a[2]) * local),
+  ];
+}
 
 function Hero() {
   const root = useRef<HTMLElement>(null);
   const heading = useRef<HTMLDivElement>(null);
   const dim = useRef<HTMLDivElement>(null);
-  const fieldWrap = useRef<HTMLDivElement>(null);
-  const fieldB = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
 
   useGSAP(
     () => {
       if (!heading.current || !root.current) return;
 
-      // --- Intro reveal (plays once on the preloader handoff) ---
       if (!prefersReducedMotion()) {
         const split = SplitText.create(heading.current, {
           type: "chars, words",
@@ -77,7 +84,6 @@ function Hero() {
         );
 
         const off = onIntroDone(() => tl.play());
-        // Revert split on cleanup; useGSAP reverts the tweens.
         return () => {
           off();
           split.revert();
@@ -93,58 +99,84 @@ function Hero() {
       if (!section) return;
 
       const mm = gsap.matchMedia();
+
+      // Paint trail: every pointer (mouse AND touch) on every size, motion
+      // permitting. Pointer events cover touch drags; pointerdown paints the
+      // first tap before any movement.
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const cv = canvas.current;
+        const ctx2d = cv?.getContext("2d");
+        if (!cv || !ctx2d) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const prime = () => {
+          cv.width = section.clientWidth * dpr;
+          cv.height = section.clientHeight * dpr;
+          ctx2d.fillStyle = `rgb(${STEEL[0]},${STEEL[1]},${STEEL[2]})`;
+          ctx2d.fillRect(0, 0, cv.width, cv.height);
+        };
+        prime();
+
+        let stamps: { x: number; y: number; c: [number, number, number] }[] = [];
+        const onPointer = (e: PointerEvent) => {
+          const rect = section.getBoundingClientRect();
+          stamps.push({
+            x: (e.clientX - rect.left) * dpr,
+            y: (e.clientY - rect.top) * dpr,
+            c: trailColor(e.clientX / window.innerWidth),
+          });
+          if (stamps.length > 40) stamps = stamps.slice(-40);
+        };
+
+        const radius = 110 * dpr;
+        const tick = () => {
+          // steel veil: old paint dissolves toward the panel each frame
+          ctx2d.fillStyle = `rgba(${STEEL[0]},${STEEL[1]},${STEEL[2]},0.06)`;
+          ctx2d.fillRect(0, 0, cv.width, cv.height);
+          for (const s of stamps) {
+            const grad = ctx2d.createRadialGradient(s.x, s.y, 0, s.x, s.y, radius);
+            grad.addColorStop(0, `rgba(${s.c[0]},${s.c[1]},${s.c[2]},0.5)`);
+            grad.addColorStop(1, `rgba(${s.c[0]},${s.c[1]},${s.c[2]},0)`);
+            ctx2d.fillStyle = grad;
+            ctx2d.beginPath();
+            ctx2d.arc(s.x, s.y, radius, 0, Math.PI * 2);
+            ctx2d.fill();
+          }
+          stamps = [];
+        };
+
+        gsap.ticker.add(tick);
+        section.addEventListener("pointermove", onPointer, { passive: true });
+        section.addEventListener("pointerdown", onPointer, { passive: true });
+        window.addEventListener("resize", prime);
+        return () => {
+          gsap.ticker.remove(tick);
+          section.removeEventListener("pointermove", onPointer);
+          section.removeEventListener("pointerdown", onPointer);
+          window.removeEventListener("resize", prime);
+        };
+      });
+
+      // Pin + slide-over (desktop): Ground I scrolls up over the motionless
+      // hero while the content recedes.
       mm.add(
         "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
         () => {
-          // Pin + slide-over: Ground I scrolls up over the motionless hero while
-          // the content recedes. pinSpacing:false is what lets the next section
-          // overlap instead of being pushed down.
-          if (dim.current) {
-            gsap.to(dim.current, {
-              opacity: 0.35,
-              scale: 0.96,
-              transformOrigin: "center center",
-              ease: "none",
-              scrollTrigger: {
-                trigger: section,
-                start: "top top",
-                end: "+=100%",
-                scrub: true,
-                pin: true,
-                pinSpacing: false,
-              },
-            });
-          }
-
-          // Cursor-reactive field, fine pointers only.
-          const fine = window.matchMedia("(pointer: fine)").matches;
-          if (!fine || !fieldWrap.current || !fieldB.current) return;
-
-          const xTo = gsap.quickTo(fieldWrap.current, "x", {
-            duration: 0.8,
-            ease: "power3.out",
+          if (!dim.current) return;
+          gsap.to(dim.current, {
+            opacity: 0.35,
+            scale: 0.96,
+            transformOrigin: "center center",
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: "+=100%",
+              scrub: true,
+              pin: true,
+              pinSpacing: false,
+            },
           });
-          const yTo = gsap.quickTo(fieldWrap.current, "y", {
-            duration: 0.8,
-            ease: "power3.out",
-          });
-          const bTo = gsap.quickTo(fieldB.current, "opacity", {
-            duration: 0.8,
-            ease: "power3.out",
-          });
-
-          const onMove = (e: PointerEvent) => {
-            const nx = e.clientX / window.innerWidth - 0.5;
-            const ny = e.clientY / window.innerHeight - 0.5;
-            xTo(nx * window.innerWidth * 0.12);
-            yTo(ny * window.innerHeight * 0.12);
-            // Right of center leans the field crimson (the ring); left stays
-            // emerald-led (the farm).
-            bTo(gsap.utils.clamp(0, 1, nx * 2) * 0.4);
-          };
-
-          window.addEventListener("pointermove", onMove, { passive: true });
-          return () => window.removeEventListener("pointermove", onMove);
         },
       );
     },
@@ -156,27 +188,17 @@ function Hero() {
       id="top"
       ref={root}
       aria-label="Introduction"
-      className="relative isolate flex min-h-screen flex-col overflow-hidden px-6 pb-8 pt-28 md:px-12"
+      className="relative isolate flex min-h-screen flex-col overflow-hidden bg-steel px-6 pb-8 pt-28 md:px-12"
     >
-      <div
-        ref={fieldWrap}
+      <canvas
+        ref={canvas}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <div
-          className="absolute"
-          style={{ inset: "-30%", filter: "blur(36px)", background: FIELD_A }}
-        />
-        <div
-          ref={fieldB}
-          className="absolute opacity-0"
-          style={{ inset: "-30%", filter: "blur(36px)", background: FIELD_B }}
-        />
-      </div>
+        className="pointer-events-none absolute inset-0 -z-10 h-full w-full"
+      />
 
       <div ref={dim} className="flex flex-1 flex-col">
         <div className="flex items-start justify-between gap-6" data-hero-reveal>
-          <p className="max-w-[44ch] text-base leading-relaxed text-muted md:text-lg">
+          <p className="max-w-[44ch] text-base leading-relaxed text-charcoal-soft md:text-lg">
             I build AI that works under frontier conditions: low data, low compute,
             low connectivity. Proven across agriculture, language, and sport in
             Pakistan.
@@ -189,7 +211,7 @@ function Hero() {
         <div className="flex flex-1 flex-col justify-center py-10">
           <p
             data-hero-reveal
-            className="mb-5 font-display text-lg tracking-tight text-chrome md:text-2xl"
+            className="mb-5 font-display text-lg tracking-tight text-charcoal md:text-2xl"
           >
             AI you won&rsquo;t dread deploying.
           </p>
@@ -198,7 +220,7 @@ function Hero() {
           <div
             ref={heading}
             aria-hidden="true"
-            className="font-display text-[clamp(3rem,15vw,11rem)] font-semibold leading-[0.86] tracking-[-0.02em] text-ink"
+            className="font-display text-[clamp(3rem,15vw,11rem)] font-semibold leading-[0.86] tracking-[-0.02em] text-charcoal"
           >
             <span className="block">Ground</span>
             <span className="block">Truth</span>
@@ -207,12 +229,12 @@ function Hero() {
           <div
             data-hero-reveal
             aria-hidden="true"
-            className="metallic mt-8 h-[2px] w-40 origin-left"
+            className="mt-8 h-[2px] w-40 origin-left bg-charcoal/60"
           />
 
           <p
             data-hero-reveal
-            className="mt-8 max-w-[52ch] text-lg leading-relaxed text-muted"
+            className="mt-8 max-w-[52ch] text-lg leading-relaxed text-charcoal-soft"
           >
             ML under scarcity, in the domains I personally own the ground truth of:
             the farm, the language, the ring.
@@ -222,14 +244,14 @@ function Hero() {
             <a
               href="#work"
               data-magnetic
-              className="rounded-pill bg-ink px-7 py-3.5 font-medium text-bg transition-colors hover:bg-chrome"
+              className="rounded-pill bg-charcoal px-7 py-3.5 font-medium text-cream transition-colors hover:bg-bg"
             >
               See the work
             </a>
             <a
               href="#language"
               data-magnetic
-              className="rounded-pill border border-line px-7 py-3.5 font-medium text-ink transition-colors hover:border-chrome"
+              className="rounded-pill border border-charcoal/30 px-7 py-3.5 font-medium text-charcoal transition-colors hover:border-charcoal"
             >
               Read the label story
             </a>
@@ -238,10 +260,10 @@ function Hero() {
 
         <div
           data-hero-reveal
-          className="flex items-end justify-between gap-6 border-t border-line pt-6"
+          className="flex items-end justify-between gap-6 border-t border-charcoal/20 pt-6"
         >
           <ScrollCue />
-          <p className="text-xs uppercase tracking-[0.3em] text-chrome">
+          <p className="text-xs uppercase tracking-[0.3em] text-charcoal-soft">
             The farm &middot; the language &middot; the ring
           </p>
         </div>

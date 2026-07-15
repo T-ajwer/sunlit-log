@@ -34,11 +34,15 @@ brief and wins on any conflict; this file records the built system.
   the site stays fully usable and handsome. No cursor effects or loops in that path.
 
 ## Act II motion (spec: ACT2-MOTION.md, built Jul 2026)
-- **Hero v2:** pins (pinSpacing false) for 100vh while Ground I slides up over
-  it; content dims to 0.35 / scale 0.96 on the scrub. The field gradient is two
-  oversized blurred layers leaning up to 6% of the viewport toward the cursor
-  (quickTo, fine pointers only): emerald-led left (the farm), crimson rising on
-  the right (the ring). Grounds carry opaque `bg-bg` for the overlap.
+- **Hero v3 (the unpainted truck panel):** light steel `#D7DADF` (token
+  `--color-steel`), charcoal ink, NO color at rest. Pointer movement (mouse or
+  touch drag) paints a dissolving chroma trail on a 2D canvas behind the type:
+  emerald on the farm side blending through gold to crimson on the ring side;
+  each frame washes a translucent steel veil so the paint fades like a trail.
+  Reduced motion: plain steel, no canvas. Pins (pinSpacing false) for 100vh
+  while Ground I slides up over it; content dims to 0.35 / scale 0.96 on the
+  scrub. Grounds carry opaque `bg-bg` for the overlap. The custom cursor
+  renders null on coarse pointers (never a parked dot on phones).
 - **THE ARCHIVE (Selected Work):** the site's one drenched light chapter. A
   cream `#ECE6DA` "paper" panel (tokens: cream / charcoal / charcoal-soft)
   rises over the dark site, pins while the scattered grid scrolls (buildLayout,

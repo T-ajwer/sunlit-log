@@ -66,10 +66,13 @@ export default function MemberCard() {
         <div className="mt-6 flex items-start justify-between gap-4">
           <div className="min-w-0">
             <span className="text-[0.7rem] uppercase tracking-[0.2em] text-muted">
-              Member
+              Employee
             </span>
             <p className="font-display text-2xl font-semibold leading-tight text-ink">
               Tajwer Fatima
+            </p>
+            <p className="mt-1 text-[0.7rem] uppercase tracking-[0.3em] text-gold">
+              AI Engineer
             </p>
             <ul className="mt-4 flex flex-col gap-1.5 text-xs text-muted">
               {GROUNDS.map((g) => (

@@ -1,22 +1,19 @@
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "../../lib/gsap";
 import { links } from "../../data/content";
+import { STUDY_DAY } from "../../lib/journey";
 import MemberCard from "./MemberCard";
 
 /*
-  About / Contact (CLAUDE.md §Phase 3). Short, human, one clear call to action.
-  Leads with the frontier positioning line, keeps one warm sentence in Taj's
-  voice, lists the real facts as chips, and ends on a single email CTA plus the
-  live profiles. Every fact is from the brief; nothing is invented.
+  About v2 (Taj's poster references, Jul 16): the section is a typographic
+  poster on radial steel light. Giant vertical CONTACT type runs through the
+  frame with her pixel-art portrait floating IN FRONT of it (a slow swim, not
+  static), the employment ID card and small text blocks sit on the sides like
+  poster credits, and the day count is the big crimson number accent. Her
+  cutout stays in color (the pixel portrait IS the brand mark); Anton is the
+  poster voice, consistent with the kissan interstitial and the Archive.
+  Reduced motion: no swim, no reveals, everything simply present.
 */
-
-const FACTS = [
-  "National-level boxer, Bronze 2025",
-  "Design Lead, Rotaract UAF",
-  "4th-semester BS Artificial Intelligence, UAF",
-  "CGPA 3.5",
-  "Faisalabad, Pakistan",
-];
 
 const PROFILES = [
   { label: "GitHub", href: links.github },
@@ -26,17 +23,31 @@ const PROFILES = [
 
 export default function About() {
   const root = useRef<HTMLElement>(null);
+  const portrait = useRef<HTMLImageElement>(null);
 
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
+
+      // The swim: a slow, small drift, like she's treading water in the frame.
+      if (portrait.current) {
+        gsap.to(portrait.current, {
+          y: -14,
+          rotation: 1.4,
+          duration: 4.4,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+        });
+      }
+
       gsap.from("[data-reveal]", {
         y: 32,
         opacity: 0,
         duration: 0.75,
         ease: "expo.out",
         stagger: 0.09,
-        scrollTrigger: { trigger: root.current, start: "top 72%" },
+        scrollTrigger: { trigger: root.current, start: "top 70%" },
       });
     },
     { scope: root },
@@ -47,110 +58,128 @@ export default function About() {
       id="about"
       ref={root}
       aria-labelledby="about-title"
-      className="relative isolate overflow-hidden border-t border-line px-6 py-28 md:px-12"
+      className="relative isolate overflow-hidden border-t border-line px-6 py-24 text-charcoal md:px-12"
+      style={{
+        background:
+          "radial-gradient(70% 58% at 50% 42%, #f0f1f4 0%, #dcdfe4 55%, #c2c7ce 100%)",
+      }}
     >
-      {/* Mesh gradient: chroma overlapped in one upper-right region so it blends
-          into a single continuous flowing mesh (the dark adaptation of the "mesh
-          gradient" reference), heavily blurred. Biased off the copy for contrast. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-16 -z-10 h-[130%] w-3/4"
-        style={{
-          filter: "blur(46px)",
-          background: [
-            "radial-gradient(70% 60% at 78% 34%, color-mix(in srgb, var(--color-cobalt) 42%, transparent) 0%, transparent 70%)",
-            "radial-gradient(64% 58% at 96% 60%, color-mix(in srgb, var(--color-crimson) 38%, transparent) 0%, transparent 68%)",
-            "radial-gradient(58% 54% at 72% 78%, color-mix(in srgb, var(--color-gold) 32%, transparent) 0%, transparent 66%)",
-            "radial-gradient(50% 50% at 60% 46%, color-mix(in srgb, var(--color-turquoise) 26%, transparent) 0%, transparent 64%)",
-          ].join(", "),
-        }}
-      />
-
-      <div className="relative mx-auto grid w-full max-w-6xl gap-16 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <div
-            data-reveal
-            className="flex items-baseline gap-4 text-sm uppercase tracking-[0.3em] text-muted"
-          >
-            <span className="tnum font-display">06</span>
-            <span>About</span>
-          </div>
-
-          <h2
-            id="about-title"
-            data-reveal
-            className="font-display mt-6 max-w-[16ch] text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.02] text-ink"
-          >
-            The person behind the numbers.
-          </h2>
-
-          <p data-reveal className="mt-8 max-w-[48ch] text-lg leading-relaxed text-ink">
-            I build AI that works under frontier conditions: low data, low compute,
-            low connectivity. Proven across agriculture, language, and sport in
-            Pakistan.
-          </p>
-          <p data-reveal className="mt-5 max-w-[48ch] leading-relaxed text-muted">
-            I grew up in an agricultural family in Faisalabad, and that is the whole
-            reason KISSAN exists.
-          </p>
-
-          <ul data-reveal className="mt-9 flex flex-wrap gap-2.5">
-            {FACTS.map((f) => (
-              <li
-                key={f}
-                className="rounded-pill border border-line px-3.5 py-1.5 text-sm text-muted"
-              >
-                {f}
-              </li>
-            ))}
-          </ul>
+      <div className="mx-auto w-full max-w-6xl">
+        <div
+          data-reveal
+          className="flex items-baseline gap-4 text-sm uppercase tracking-[0.3em] text-charcoal-soft"
+        >
+          <span className="tnum font-display">06</span>
+          <span>About / Contact</span>
         </div>
 
-        <div className="flex flex-col gap-10">
-          <div data-reveal>
-            <MemberCard />
+        <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1fr_minmax(430px,500px)_1fr] lg:gap-10">
+          {/* Left credits block, right-aligned toward the figure. */}
+          <div className="order-2 lg:order-1 lg:self-start lg:pt-10 lg:text-right">
+            <p
+              data-reveal
+              className="ml-auto max-w-[36ch] text-sm leading-relaxed text-charcoal-soft"
+            >
+              I build AI that works under frontier conditions: low data, low
+              compute, low connectivity. Proven across agriculture, language,
+              and sport in Pakistan. I grew up in an agricultural family in
+              Faisalabad, and that is the whole reason KISSAN exists.
+            </p>
+            <p
+              data-reveal
+              className="mt-4 text-xs uppercase tracking-[0.18em] text-charcoal-soft"
+            >
+              Faisalabad &middot; CGPA 3.5 &middot; Bronze 2025
+            </p>
+
+            <div data-reveal className="mt-10 lg:mt-16">
+              <span
+                className="tnum font-poster block text-[clamp(4rem,8vw,7.5rem)] leading-none text-crimson"
+                aria-hidden="true"
+              >
+                {String(STUDY_DAY).padStart(3, "0")}
+              </span>
+              <span className="text-xs uppercase tracking-[0.3em] text-charcoal-soft">
+                Days logged of 681
+              </span>
+            </div>
           </div>
 
-          <div data-reveal>
-            <p className="text-sm uppercase tracking-[0.2em] text-muted">
-              Start a conversation
-            </p>
-            <a
-              href={links.email}
-              data-magnetic
-              className="group mt-4 inline-flex items-baseline gap-3 font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-semibold leading-tight text-ink transition-colors hover:text-chrome"
+          {/* Center stage: vertical CONTACT with the portrait swimming in front. */}
+          <div className="relative order-1 flex min-h-[52vh] items-center justify-center lg:order-2 lg:min-h-[76vh] lg:px-10">
+            <h2
+              id="about-title"
+              className="font-poster select-none text-center uppercase leading-[0.92] text-charcoal"
             >
-              Write to Taj
+              <span className="block text-[clamp(3.5rem,10vw,6rem)] lg:hidden">
+                Contact me
+              </span>
               <span
                 aria-hidden="true"
-                className="text-2xl transition-transform duration-300 group-hover:translate-x-1"
+                className="hidden lg:block lg:text-[clamp(3.5rem,8.6vh,6.5rem)]"
+                style={{
+                  writingMode: "vertical-rl",
+                  textOrientation: "upright",
+                  letterSpacing: "-0.16em",
+                }}
               >
-                &rarr;
+                CONTACT
               </span>
-            </a>
+            </h2>
+            <span
+              aria-hidden="true"
+              className="absolute right-2 top-1/2 hidden -translate-y-1/2 text-[0.7rem] uppercase tracking-[0.5em] text-charcoal-soft lg:block"
+              style={{ writingMode: "vertical-rl" }}
+            >
+              Tajwer Fatima &middot; AI Engineer &middot; Ground Truth
+            </span>
+
+            <img
+              ref={portrait}
+              src="/assets/taj-hero.webp"
+              alt="Pixel-art portrait of Tajwer Fatima"
+              className="absolute bottom-0 left-1/2 z-10 h-[46vh] w-auto -translate-x-1/2 lg:h-[62vh]"
+              style={{ imageRendering: "pixelated" }}
+            />
           </div>
 
-          <ul data-reveal className="flex flex-col divide-y divide-line border-y border-line">
-            {PROFILES.map((p) => (
-              <li key={p.label}>
-                <a
-                  href={p.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-magnetic
-                  className="group flex items-center justify-between py-4 text-ink transition-colors hover:text-chrome"
+          {/* Right: the employment ID + the one clear CTA. */}
+          <div className="order-3 flex flex-col gap-8 lg:self-center">
+            <div data-reveal className="lg:max-w-[340px]">
+              <MemberCard />
+            </div>
+
+            <div data-reveal>
+              <a
+                href={links.email}
+                data-magnetic
+                className="group inline-flex items-baseline gap-3 rounded-pill bg-charcoal px-8 py-4 font-display text-xl font-medium text-cream transition-colors hover:bg-bg"
+              >
+                Write to Taj
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-1"
                 >
-                  <span className="font-display text-lg">{p.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className="text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-chrome"
-                  >
-                    &rarr;
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+                  &rarr;
+                </span>
+              </a>
+              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {PROFILES.map((p) => (
+                  <li key={p.label}>
+                    <a
+                      href={p.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-magnetic
+                      className="border-b border-charcoal/25 pb-0.5 text-charcoal transition-colors hover:border-charcoal"
+                    >
+                      {p.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -87,12 +87,40 @@ export default function Ground({
               },
             });
             tl.to("[data-g-bg]", { yPercent: -14, ease: "none" }, 0);
-            tl.from("[data-g-num]", {
-              yPercent: 55,
-              opacity: 0,
-              duration: 1,
-              ease: EASE.reveal,
-            });
+
+            // The typed overture owns the scene's first beat alone: it types
+            // into the otherwise-empty frame, holds, then fades away before the
+            // kissan content arrives (Taj: "once I scroll up to the kissan
+            // screen, it should go invisible").
+            const overt = gsap.utils.toArray<HTMLElement>("[data-g-overt]");
+            const chars = gsap.utils.toArray<HTMLElement>("[data-g-ch]");
+            if (overt.length && chars.length) {
+              gsap.set(chars, { opacity: 0 });
+              tl.to(
+                chars,
+                {
+                  opacity: 1,
+                  duration: 0.02,
+                  ease: "none",
+                  stagger: 0.55 / chars.length,
+                },
+                0.05,
+              );
+              tl.to(
+                overt,
+                { autoAlpha: 0, y: -50, duration: 0.35, ease: "none" },
+                1.05,
+              );
+            }
+
+            // Scene content begins after the overture clears (or immediately in
+            // scenes without one): sequential appends land at the current end.
+            const contentAt = tl.duration();
+            tl.from(
+              "[data-g-num]",
+              { yPercent: 55, opacity: 0, duration: 1, ease: EASE.reveal },
+              contentAt,
+            );
             tl.from(
               "[data-g-line]",
               { yPercent: 115, opacity: 0, stagger: 0.12, duration: 1, ease: EASE.reveal },
@@ -104,34 +132,15 @@ export default function Ground({
               ">-0.3",
             );
 
-            // Kinetic Nastaliq: if this Ground carries a [data-g-write] wordmark
-            // (کسان on Language), assemble it right-to-left across the scrub.
-            // Typed overture (robotic terminal line) leads the scene: characters
-            // appear with the scrub, then the کسان write follows.
-            const chars = gsap.utils.toArray<HTMLElement>("[data-g-ch]");
-            if (chars.length) {
-              gsap.set(chars, { opacity: 0 });
-              tl.to(
-                chars,
-                {
-                  opacity: 1,
-                  duration: 0.02,
-                  ease: "none",
-                  stagger: 0.5 / chars.length,
-                },
-                0.05,
-              );
-            }
-
+            // Kinetic Nastaliq: کسان assembles with the scene content, whole
+            // early enough to stay readable for most of the pinned read.
             const write = gsap.utils.toArray<HTMLElement>("[data-g-write]");
             if (write.length) {
-              // Assemble کسان after the overture finishes typing, completing
-              // early enough to stay whole for most of the pinned read.
               tl.fromTo(
                 write,
                 { "--kw": "100%" },
                 { "--kw": "0%", ease: "none", duration: 0.6 },
-                chars.length ? 0.6 : 0.1,
+                contentAt + 0.3,
               );
             }
           } else if (conditions.mobile) {
@@ -169,25 +178,37 @@ export default function Ground({
 
       <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-6 py-28 md:px-12">
         {data.overture && (
+          // Poster interstitial (Taj's ROUGH BOLD direction): on desktop it owns
+          // the scene's empty first beat as a full-screen centered typing moment,
+          // then fades out before the kissan content arrives. On mobile it is a
+          // normal in-flow line. Words are inline-block so the giant type wraps
+          // at word boundaries while characters reveal one by one.
           <button
             type="button"
             onClick={data.overtureAction}
             aria-label={data.overture}
             data-g-overt
             data-magnetic
-            className="mono-robo mb-12 block w-full cursor-pointer text-left text-base font-bold uppercase leading-relaxed tracking-[0.16em] text-ink md:text-2xl"
+            className="font-poster z-10 mb-12 block w-full cursor-pointer text-left text-4xl uppercase leading-[1.05] text-ink md:absolute md:inset-0 md:mb-0 md:grid md:place-items-center md:px-[7vw] md:text-center md:text-[clamp(2.75rem,6.5vw,6.75rem)] md:leading-[0.98]"
           >
-            {data.overture.split("").map((ch, i) => (
-              <span key={i} aria-hidden="true" data-g-ch className="whitespace-pre">
-                {ch}
+            <span aria-hidden="true" className="block">
+              {data.overture.split(" ").map((word, w) => (
+                <span key={w}>
+                  <span className="inline-block">
+                    {word.split("").map((ch, i) => (
+                      <span key={i} data-g-ch className="inline-block">
+                        {ch}
+                      </span>
+                    ))}
+                  </span>{" "}
+                </span>
+              ))}
+              <span
+                className="caret-blink ml-2 inline-block"
+                style={{ color: data.accent }}
+              >
+                &#9612;
               </span>
-            ))}
-            <span
-              aria-hidden="true"
-              className="caret-blink ml-1 inline-block"
-              style={{ color: data.accent }}
-            >
-              &#9612;
             </span>
           </button>
         )}

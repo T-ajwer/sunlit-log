@@ -428,7 +428,7 @@ export default function Archive() {
               </div>
               <h2
                 id="work-title"
-                className="font-display mt-6 max-w-[18ch] text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.02]"
+                className="font-poster mt-6 text-[clamp(3rem,8.5vw,8.25rem)] uppercase leading-[0.95] text-charcoal"
               >
                 {workSection.heading}
               </h2>
@@ -466,7 +466,7 @@ export default function Archive() {
               ref={band}
               className="mt-16 flex flex-wrap items-center justify-between gap-6"
             >
-              <p className="font-display text-2xl font-semibold">
+              <p className="font-poster text-3xl uppercase">
                 The archive keeps growing.
               </p>
               <a
@@ -491,7 +491,7 @@ export default function Archive() {
               "linear-gradient(to top, var(--color-cream) 55%, transparent)",
           }}
         >
-          <p className="max-w-[16ch] font-display text-[clamp(1.6rem,3vw,2.5rem)] font-semibold leading-[1.05]">
+          <p className="font-poster max-w-[14ch] text-[clamp(2rem,4.5vw,4rem)] uppercase leading-[0.98]">
             The archive keeps growing.
           </p>
           <a

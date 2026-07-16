@@ -142,11 +142,11 @@ body {
   }
 }
 
-/* Terminal voice for the typed overture (Ground II's kissan invitation).
-   System mono stack: robotic without shipping a fourth font family. */
-.mono-robo {
-  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, Menlo,
-    monospace;
+/* Poster voice (Taj's ROUGH BOLD reference): Anton, ultra-bold condensed, used
+   only for the typed kissan invitation and the Archive display headings. */
+.font-poster {
+  font-family: "Anton", "Arial Black", "Franklin Gothic Heavy", sans-serif;
+  letter-spacing: 0.01em;
 }
 
 @keyframes gt-caret {

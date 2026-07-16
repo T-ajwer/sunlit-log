@@ -23,23 +23,27 @@ const PROFILES = [
 
 export default function About() {
   const root = useRef<HTMLElement>(null);
-  const portrait = useRef<HTMLImageElement>(null);
 
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
 
-      // The swim: a slow, small drift, like she's treading water in the frame.
-      if (portrait.current) {
-        gsap.to(portrait.current, {
-          y: -14,
-          rotation: 1.4,
+      // The swim: a slow sway pivoting on the ground line, so the portrait's
+      // bottom edge stays planted on the section's bottom border (Taj: it must
+      // sit on the last black line, never float with a cut edge showing).
+      gsap.fromTo(
+        "[data-portrait]",
+        { x: -10, rotation: -1 },
+        {
+          x: 10,
+          rotation: 1.2,
+          transformOrigin: "50% 100%",
           duration: 4.4,
           ease: "sine.inOut",
           yoyo: true,
           repeat: -1,
-        });
-      }
+        },
+      );
 
       gsap.from("[data-reveal]", {
         y: 32,
@@ -105,40 +109,55 @@ export default function About() {
             </div>
           </div>
 
-          {/* Center stage: vertical CONTACT with the portrait swimming in front. */}
-          <div className="relative order-1 flex min-h-[52vh] items-center justify-center lg:order-2 lg:min-h-[76vh] lg:px-10">
-            <h2
-              id="about-title"
-              className="font-poster select-none text-center uppercase leading-[0.92] text-charcoal"
-            >
-              <span className="block text-[clamp(3.5rem,10vw,6rem)] lg:hidden">
-                Contact me
-              </span>
-              <span
-                aria-hidden="true"
-                className="hidden lg:block lg:text-[clamp(3.5rem,8.6vh,6.5rem)]"
-                style={{
-                  writingMode: "vertical-rl",
-                  textOrientation: "upright",
-                  letterSpacing: "-0.16em",
-                }}
-              >
-                CONTACT
-              </span>
+          {/* Center stage: CONTACT and ME run vertically in opposite directions
+              (the DON'T STOP DREAMING move); the portrait interweaves in front,
+              anchored to the section's bottom line. */}
+          <div className="relative order-1 flex min-h-[52vh] items-center justify-center lg:order-2 lg:min-h-[78vh]">
+            <h2 id="about-title" className="sr-only">
+              Contact me
             </h2>
+
+            <span
+              className="font-poster block select-none text-center uppercase leading-[0.92] text-charcoal lg:hidden"
+              aria-hidden="true"
+            >
+              <span className="block text-[clamp(4rem,13vw,7rem)]">Contact</span>
+              <span className="block text-[clamp(4rem,13vw,7rem)]">me</span>
+            </span>
+
+            {/* CONTACT reads bottom-to-top on the left ... */}
             <span
               aria-hidden="true"
-              className="absolute right-2 top-1/2 hidden -translate-y-1/2 text-[0.7rem] uppercase tracking-[0.5em] text-charcoal-soft lg:block"
+              className="font-poster absolute left-0 top-1/2 hidden -translate-y-1/2 select-none uppercase leading-none text-charcoal lg:block lg:text-[clamp(5.5rem,13vh,10rem)]"
+              style={{
+                writingMode: "vertical-rl",
+                transform: "translateY(-50%) rotate(180deg)",
+                letterSpacing: "-0.01em",
+              }}
+            >
+              CONTACT
+            </span>
+            {/* ... ME reads top-to-bottom on the right. */}
+            <span
+              aria-hidden="true"
+              className="font-poster absolute right-4 top-1/2 hidden -translate-y-1/2 select-none uppercase leading-none text-charcoal lg:block lg:text-[clamp(5.5rem,13vh,10rem)]"
+              style={{ writingMode: "vertical-rl", letterSpacing: "-0.01em" }}
+            >
+              ME
+            </span>
+            <span
+              aria-hidden="true"
+              className="absolute right-0 top-1/2 hidden -translate-y-1/2 text-[0.7rem] uppercase tracking-[0.5em] text-charcoal-soft lg:block"
               style={{ writingMode: "vertical-rl" }}
             >
               Tajwer Fatima &middot; AI Engineer &middot; Ground Truth
             </span>
 
             <img
-              ref={portrait}
+              data-portrait
               src="/assets/taj-hero.webp"
               alt="Pixel-art portrait of Tajwer Fatima"
-              className="absolute bottom-0 left-1/2 z-10 h-[46vh] w-auto -translate-x-1/2 lg:h-[62vh]"
+              className="relative z-10 mx-auto h-[50vh] w-auto lg:hidden"
               style={{ imageRendering: "pixelated" }}
             />
           </div>
@@ -181,6 +200,24 @@ export default function About() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Desktop portrait: a direct child of the section so bottom-0 is the
+          section's own bottom border — the cut edge of the cutout sits exactly
+          on the last black line instead of floating (Taj's note). */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/2 z-10 hidden -translate-x-1/2 lg:block"
+      >
+        {/* Centering lives on the wrapper: the swim tween owns the img's own
+            transform and would otherwise clobber a translate utility. */}
+        <img
+          data-portrait
+          src="/assets/taj-hero.webp"
+          alt=""
+          className="h-[74vh] w-auto"
+          style={{ imageRendering: "pixelated" }}
+        />
       </div>
     </section>
   );

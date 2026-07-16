@@ -128,7 +128,7 @@ export default function About() {
             {/* CONTACT reads bottom-to-top on the left ... */}
             <span
               aria-hidden="true"
-              className="font-poster absolute left-0 top-1/2 hidden -translate-y-1/2 select-none uppercase leading-none text-charcoal lg:block lg:text-[clamp(5.5rem,13vh,10rem)]"
+              className="font-poster absolute left-0 top-1/2 hidden select-none uppercase leading-none text-charcoal lg:block lg:text-[clamp(7rem,17vh,13rem)]"
               style={{
                 writingMode: "vertical-rl",
                 transform: "translateY(-50%) rotate(180deg)",
@@ -140,14 +140,16 @@ export default function About() {
             {/* ... ME reads top-to-bottom on the right. */}
             <span
               aria-hidden="true"
-              className="font-poster absolute right-4 top-1/2 hidden -translate-y-1/2 select-none uppercase leading-none text-charcoal lg:block lg:text-[clamp(5.5rem,13vh,10rem)]"
+              className="font-poster absolute right-10 top-1/2 hidden -translate-y-1/2 select-none uppercase leading-none text-charcoal lg:block lg:text-[clamp(7rem,17vh,13rem)]"
               style={{ writingMode: "vertical-rl", letterSpacing: "-0.01em" }}
             >
               ME
             </span>
+            {/* Credits run parallel to ME from the stage top: top-aligned and
+                pinned to the outer edge so the two vertical lines never cross. */}
             <span
               aria-hidden="true"
-              className="absolute right-0 top-1/2 hidden -translate-y-1/2 text-[0.7rem] uppercase tracking-[0.5em] text-charcoal-soft lg:block"
+              className="absolute -right-2 top-2 hidden text-[0.7rem] uppercase tracking-[0.5em] text-charcoal-soft lg:block"
               style={{ writingMode: "vertical-rl" }}
             >
               Tajwer Fatima &middot; AI Engineer &middot; Ground Truth

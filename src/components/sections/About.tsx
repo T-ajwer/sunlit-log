@@ -112,7 +112,9 @@ export default function About() {
           {/* Center stage: CONTACT and ME run vertically in opposite directions
               (the DON'T STOP DREAMING move); the portrait interweaves in front,
               anchored to the section's bottom line. */}
-          <div className="relative order-1 flex min-h-[52vh] items-center justify-center lg:order-2 lg:min-h-[78vh]">
+          {/* flex-col is the mobile fix: as a row, Contact/Me and the portrait
+              crammed side by side and both pushed out of frame. */}
+          <div className="relative order-1 flex min-h-[52vh] flex-col items-center justify-center gap-8 lg:order-2 lg:min-h-[78vh]">
             <h2 id="about-title" className="sr-only">
               Contact me
             </h2>
